@@ -33,11 +33,11 @@ input:focus,select:focus{outline:2px solid var(--g)}
 .card:hover{border-color:var(--g);box-shadow:0 0 26px #39ff1433;transform:translateY(-4px)}
 .cover{height:190px;display:flex;align-items:flex-end;padding:12px;font-size:12px;position:relative}
 .tag{background:#000a;border:1px solid var(--g);color:var(--g);padding:3px 9px;border-radius:99px;font-weight:700}
-.warn{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.warn{position:absolute;top:10px;right:10px;background:var(--red);color:#120400;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
 .card .b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:18px}.mut{color:var(--mut);font-size:13px}
-.prices{display:flex;gap:8px}.prices label{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;font-size:13px;text-align:center}
-.prices input{display:none}.prices label:has(input:checked){border-color:var(--g);background:#39ff1418}.prices b{display:block;color:var(--g);font-size:16px}
+.prices{display:flex;flex-wrap:wrap;gap:8px}.prices label{flex:1 1 72px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;font-size:13px;text-align:center}
+.prices input{display:none}.prices label:has(input:checked){border-color:var(--g);background:#39ff1418}.prices b{display:block;color:var(--g);font-size:15px;line-height:1.25}
 .card button{margin-top:auto}
 .drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:#070d06;border-left:1px solid var(--g);transform:translateX(105%);transition:.3s;z-index:9;display:flex;flex-direction:column;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px))}
 .drawer.open{transform:none}.drawer .list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0}
@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}th,td{t
 .dz{width:100%;border:2px dashed var(--line);background:transparent;color:var(--mut)}.dz:hover{border-color:var(--g);color:var(--g)}
 .modal{position:fixed;inset:0;z-index:15;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{background:#070d06;border:1px solid var(--g);border-radius:20px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.mbox input,.mbox select{width:100%}
-.prices small{display:block;color:var(--mut);font-size:11px}
+.prices small{display:block;color:var(--mut);font-size:12px}
 .tnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 5vw;border-bottom:1px solid var(--line)}
 .chip{padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-weight:700;font-size:14px;color:var(--mut)}.chip:hover{border-color:var(--g);color:var(--g)}.chip.on{background:var(--g);color:#031200;border-color:var(--g)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -91,7 +91,7 @@ html[dir=rtl] body{font-family:'Amiri','Playfair Display',Georgia,serif;font-siz
     <input id="q" placeholder="Search games…" data-ph="search" aria-label="Search games">
     <select id="f" aria-label="Filter console"><option value="" data-i="allCon">All consoles</option><option>PS5</option><option>PS4</option><option>PS4 &amp; PS5</option></select>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="catalog"></div>
 </main>
 
 <!-- ADMIN PAGE (#admin) -->
@@ -205,7 +205,8 @@ games=games.map(mig);
 if(!types){types=DEF_TYPES.map(t=>Object.assign({},t));SUBS.forEach(s=>{if(!games.some(g=>g.id===s.id))games.push(mig(s))});try{localStorage.setItem("toxiin_types",JSON.stringify(types));localStorage.setItem("toxiin_games",JSON.stringify(games))}catch(e){}}
 types.forEach(t=>{if(t.id==="subs"&&t.l3===undefined)t.l3="1 Year"});
 let cart=[],applied=null,tab="inventory",editId=null,armDel=null,receipt="",gImg="";
-let settings=Object.assign({whatsapp:"201000000000",waLink:"https://wa.me/message/ZYJSSQS44WB5N1",page:"",vfNumber:"",vfName:"",ipAccount:"",ipName:"",tdAccount:"",tdName:"",adminPin:ADMIN_PASSWORD},load("toxiin_settings",{}));
+const DEFAULT_WHATSAPP="201205047037",DEFAULT_MESSENGER="https://m.me/358605444011590";
+let settings=Object.assign({whatsapp:DEFAULT_WHATSAPP,waLink:"",page:DEFAULT_MESSENGER,vfNumber:"",vfName:"",ipAccount:"",ipName:"",tdAccount:"",tdName:"",adminPin:ADMIN_PASSWORD},load("toxiin_settings",{}));
 const st=(g,t)=>t==="p"?(g.ps??10):t==="y"?(g.ys??10):(g.ss??10);
 const lab=(tid,k)=>{const t=types.find(x=>x.id===tid)||{};return (k==="p"?t.l1:k==="y"?t.l3:t.l2)||(k==="p"?"Primary":k==="y"?"1 Year":"Secondary")};
 const hasY=g=>{const t=types.find(x=>x.id===g.type);return !!(t&&t.l3&&g.y>0)};
@@ -220,7 +221,7 @@ const isUrl=v=>/^https?:\/\//i.test(v||"");
 /* ---------- STORE ---------- */
 function render(){
   const q=$("#q").value.toLowerCase(),f=$("#f").value;
-  $("#grid").innerHTML=games.filter(g=>g.title.toLowerCase().includes(q)&&(!f||g.console===f)&&(!cur||g.type===cur)).map(g=>{
+  $("#catalog").innerHTML=games.filter(g=>g.title.toLowerCase().includes(q)&&(!f||g.console===f)&&(!cur||g.type===cur)).map(g=>{
     const pc=st(g,"p")>0,sc=st(g,"s")>0,yc=hasY(g)&&st(g,"y")>0;
     return `<article class="card">
     <div class="cover" style="background:${g.img?`linear-gradient(transparent 55%,#000d),url('${g.img}') center/cover`:`radial-gradient(circle at 30% 20%,hsl(${hues[g.id%6]} 90% 30%),#050805 75%)`}">
@@ -253,7 +254,18 @@ function renderPay(){
   <div class="row2" style="border-top:1px solid var(--line);padding-top:8px"><b>${L("amountDue")}</b><b style="color:var(--g)">${totals().total} ${CURRENCY}</b></div>`;
 }
 function renderFooter(){$("#pageLink").innerHTML=isUrl(settings.page)?`· <a href="${esc(settings.page)}" target="_blank" rel="noopener" style="color:var(--g)">${L("ourPage")}</a>`:""}
-const waMsg=o=>`مرحباً إدارة متجر TOXIN STORE! 👋\nأريد تأكيد طلبي لألعاب البلايستيشن:\n\n🧾 *رقم الطلب:* ${o.num}\n👤 *الاسم الكامل:* ${o.name}\n📱 *رقم الواتساب:* ${o.phone}\n🎮 *الطلب:*\n${o.items.map(i=>`- ${i.title} (${i.type==="p"?"برايمري":i.type==="y"?"سنة كاملة":(i.label||"سكندري")}) - ${i.price} ج.م`).join("\n")}\n💳 *طريقة الدفع:* ${o.method}${o.code?`\n🎟️ *كود الخصم:* ${o.code}`:""}\n💰 *الإجمالي المدفوع:* ${o.total} ج.م\n🖼️ *صورة الإيصال:* ${o.receipt?"مرفقة":"سأرسلها في المحادثة"}`;
+const egp=v=>`${Math.max(0,Math.round(Number(v)||0)).toLocaleString("ar-EG")} ج.م`;
+const orderMsg=(store,o)=>{
+  const items=o.items.map((i,n)=>{
+    const con=i.console||(games.find(g=>g.id===i.id)||{}).console||"";
+    const lic=i.type==="p"?(/^primary$/i.test(i.label||"")||!i.label?"نسخة أساسي Primary":i.label):i.type==="s"?(/^secondary$/i.test(i.label||"")||!i.label?"نسخة ثانوي Secondary":i.label):(i.label||"1 Year");
+    return `${n+1}. ${i.title} (${con?con+" - ":""}${lic}) - ${egp(i.price)}`;
+  }).join("\n");
+  const promo=o.code?`🏷️ *كود الخصم:* ${o.code} (-${egp(o.disc||0)})\n`:"";
+  const rcpt=o.receipt?`📸 *صورة إيصال الدفع:* تم رفعها في الموقع مع الطلب رقم ${o.num} (وسأرسل الصورة هنا في الشات أيضاً)`:`📸 *صورة إيصال الدفع:* سأرسلها هنا في المحادثة`;
+  return `مرحباً إدارة متجر ${store}! 👋\nأريد تأكيد طلبي لألعاب البلايستيشن:\n\n🧾 *رقم الطلب:* ${o.num}\n👤 *الاسم الكامل:* ${o.name}\n📱 *رقم الواتساب:* ${o.phone}\n💳 *طريقة الدفع:* ${o.method}\n${promo}💰 *الإجمالي المدفوع:* ${egp(o.total)}\n\n${rcpt}\n\n📦 *الألعاب المطلوبة:*\n${items}\n\nيرجى تأكيد طلبي وفتح بيانات حساب البلايستيشن (QR Code)!`;
+};
+const waMsg=o=>orderMsg("TOXIN STORE",o),fbMsg=o=>orderMsg("Bonka Store",o);
 function dataToFile(u,n){const p=u.split(","),m=/:(.*?);/.exec(p[0])[1],a=atob(p[1]),b=new Uint8Array(a.length);for(let i=0;i<a.length;i++)b[i]=a.charCodeAt(i);return new File([b],n,{type:m})}
 function readReceipt(file,max=700,q=.6){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
@@ -334,15 +346,14 @@ const ACT={
     if(!n)return toast(L("tName"));
     if(!/^\+?[0-9\s-]{7,15}$/.test(ph))return toast(L("tPhone"));
     const via=document.querySelector('input[name=via]:checked').value;
-    if(via==="fb"&&!isUrl(settings.page))return toast(L("tNoMsgr"));
     const t=totals(),m=pays().find(x=>x.id===$("#ckPay").value);
-    const o={id:Date.now(),num:"TX-"+Math.floor(100000+Math.random()*900000),name:n,phone:ph,method:m.name,items:cart.map(c=>({id:c.id,title:c.title,type:c.type,label:c.label,price:c.price})),sub:t.sub,disc:t.d,code:applied?applied.code:"",total:t.total,receipt,status:"Pending",via,date:new Date().toLocaleString()};
+    const o={id:Date.now(),num:"TX-"+Math.floor(100000+Math.random()*900000),name:n,phone:ph,method:m.name,items:cart.map(c=>({id:c.id,title:c.title,type:c.type,label:c.label,price:c.price,console:c.console})),sub:t.sub,disc:t.d,code:applied?applied.code:"",total:t.total,receipt,status:"Pending",via,date:new Date().toLocaleString()};
     cart.forEach(c=>{const g=games.find(x=>x.id==c.id);if(g){const k=c.type==="p"?"ps":c.type==="y"?"ys":"ss";g[k]=Math.max(0,st(g,c.type)-1)}});
     orders.unshift(o);persist();
     cart=[];applied=null;receipt="";$("#promo").value="";$("#ckName").value="";$("#ckPhone").value="";$("#rcFile").value="";$("#rcPrev").classList.add("hide");$("#rcBtn").textContent=L("upload");
     $("#ckModal").classList.add("hide");renderCart();render();
-    $("#doneNum").textContent=o.num;$("#doneWa").href=(settings.whatsapp&&settings.whatsapp!=="201000000000")||!isUrl(settings.waLink)?`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(waMsg(o))}`:settings.waLink;
-    $("#doneFb").href=settings.page;lastMsg=waMsg(o);lastOrder=o;try{navigator.clipboard.writeText(lastMsg)}catch(e){}$("#shareBtn").classList.toggle("hide",!navigator.share);$("#doneWa").classList.toggle("hide",via!=="wa");$("#doneFb").classList.toggle("hide",via!=="fb");$("#doneTxt").textContent=L(via==="wa"?"doneTxtWa":"doneTxtFb");$("#doneModal").classList.remove("hide");
+    $("#doneNum").textContent=o.num;const waNum=(settings.whatsapp||"").replace(/\D/g,"");$("#doneWa").href=waNum&&waNum!=="201000000000"?`https://api.whatsapp.com/send?phone=${waNum}&text=${encodeURIComponent(waMsg(o))}`:(isUrl(settings.waLink)?settings.waLink:`https://api.whatsapp.com/send?phone=${DEFAULT_WHATSAPP}&text=${encodeURIComponent(waMsg(o))}`);
+    $("#doneFb").href=isUrl(settings.page)?settings.page:DEFAULT_MESSENGER;lastMsg=via==="fb"?fbMsg(o):waMsg(o);lastOrder=o;try{navigator.clipboard.writeText(lastMsg)}catch(e){}$("#shareBtn").classList.toggle("hide",!navigator.share);$("#doneWa").classList.toggle("hide",via!=="wa");$("#doneFb").classList.toggle("hide",via!=="fb");$("#doneTxt").textContent=L(via==="wa"?"doneTxtWa":"doneTxtFb");$("#doneModal").classList.remove("hide");
   }
 };
 document.addEventListener("click",e=>{
@@ -364,7 +375,7 @@ document.addEventListener("click",e=>{
   if(x=c("[data-add]")){
     const g=games.find(g=>g.id==x.dataset.add),r=x.closest(".card").querySelector("input:checked");if(!r)return;
     const t=r.value;if(cart.filter(i=>i.id==g.id&&i.type===t).length>=st(g,t))return toast(L("tNoStock"));
-    cart.push({id:g.id,title:g.title,type:t,label:lab(g.type,t),price:g[t]});renderCart();toast(L("tAdded"));
+    cart.push({id:g.id,title:g.title,console:g.console,type:t,label:lab(g.type,t),price:g[t]});renderCart();toast(L("tAdded"));
   }
 });
 let lastMsg="",lastOrder=null;$("#doneFb").onclick=$("#doneWa").onclick=()=>{try{navigator.clipboard.writeText(lastMsg)}catch(e){}};
