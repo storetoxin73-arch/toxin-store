@@ -107,7 +107,7 @@ button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
     <a class="mut" href="#">← Back to store</a>
   </div>
   <div id="panel" class="hide">
-    <div class="row2" style="margin-bottom:16px"><h2 style="margin:0">Admin Dashboard</h2><span><a class="btn ghost" href="#">Store</a> <button class="danger" id="logout">Lock</button></span></div>
+    <div class="row2" style="margin-bottom:16px"><h2 style="margin:0">Admin Dashboard <span id="cloudSt" class="mut" style="font-size:13px"></span></h2><span><a class="btn ghost" href="#">Store</a> <button class="danger" id="logout">Lock</button></span></div>
     <div class="tabs" id="tabs"></div>
     <div id="tabBody"></div>
   </div>
@@ -221,7 +221,7 @@ let cur="";
 function renderNav(){$("#typeNav").innerHTML=`<a class="chip ${!cur?"on":""}" href="#">${L("all")}</a>`+types.map(t=>`<a class="chip ${cur===t.id?"on":""}" href="#t-${t.id}">${esc(D(t.name))}</a>`).join("")}
 const hues=[110,95,125,80,140,100];
 const TABS=[["inventory","Inventory"],["add","Add Game"],["types","Types"],["orders","Orders"],["promos","Promo Codes"],["settings","Settings"]];
-const SF=[["whatsapp","WhatsApp Number (with country code)"],["waLink","WhatsApp Page Link (wa.me/message/...)"],["page","Messenger / Facebook Page URL"],["vfNumber","Vodafone Cash Number"],["vfName","Vodafone Cash Recipient"],["ipAccount","InstaPay Account / Link"],["ipName","InstaPay Recipient"],["tdAccount","Telda Account"],["tdName","Telda Recipient"],["adminPin","Secret Admin Code (password)"],["imgbbKey","imgbb API Key (receipt photo links)"]];
+const SF=[["whatsapp","WhatsApp Number (with country code)"],["waLink","WhatsApp Page Link (wa.me/message/...)"],["page","Messenger / Facebook Page URL"],["vfNumber","Vodafone Cash Number"],["vfName","Vodafone Cash Recipient"],["ipAccount","InstaPay Account / Link"],["ipName","InstaPay Recipient"],["tdAccount","Telda Account"],["tdName","Telda Recipient"],["adminPin","Offline admin code (only used if Firebase is unreachable)"],["imgbbKey","imgbb API Key (receipt photo links)"]];
 const pays=()=>[{id:"vf",name:"Vodafone Cash",rec:settings.vfName,val:settings.vfNumber},{id:"ip",name:"InstaPay",rec:settings.ipName,val:settings.ipAccount},{id:"td",name:"Telda",rec:settings.tdName,val:settings.tdAccount}];
 const isUrl=v=>/^https?:\/\//i.test(v||"");
 
@@ -323,10 +323,10 @@ function route(){
   $("#storeView").classList.toggle("hide",admin);$("#adminView").classList.toggle("hide",!admin);
   $("#hero").classList.toggle("hide",!!cur);$("#typeTitle").classList.toggle("hide",!cur);$("#typeTitle").textContent=tt?D(tt.name):"";$("#typeNav").classList.toggle("hide",admin);renderNav();if(!admin)render();
   if(admin){let ok=false;try{ok=sessionStorage.getItem("toxiin_admin")==="1"}catch(e){}
-    $("#login").classList.toggle("hide",ok);$("#panel").classList.toggle("hide",!ok);if(ok)renderAdmin();}
+    $("#login").classList.toggle("hide",ok);$("#panel").classList.toggle("hide",!ok);if(ok){renderAdmin();subscribeOrders()}}
   scrollTo(0,0);
 }
-const persist=()=>{save("toxiin_types",types);save("toxiin_games",games);save("toxiin_orders",orders);save("toxiin_codes",codes)};
+const persist=()=>{save("toxiin_types",types);save("toxiin_games",games);save("toxiin_orders",orders);save("toxiin_codes",codes);cloudSync()};
 
 /* ---------- ACTIONS ---------- */
 const waPhone=()=>{const d=String(settings.whatsapp||"").replace(/\D/g,"");return d.startsWith("01")?"2"+d:d};
@@ -378,7 +378,7 @@ const ACT={
     n.whatsapp=n.whatsapp.replace(/\D/g,"")||settings.whatsapp;if(n.whatsapp.startsWith("01"))n.whatsapp="2"+n.whatsapp;if(/^m\.me\//i.test(n.page))n.page="https://"+n.page;
     if(n.waLink&&!isUrl(n.waLink))return toast("WhatsApp link must start with https://");
     if(n.adminPin.length<6)return toast("Admin code must be at least 6 characters");
-    settings=n;save("toxiin_settings",settings);renderFooter();renderContacts();renderAdmin();toast("Settings saved");
+    settings=n;save("toxiin_settings",settings);renderFooter();renderContacts();cloudSync();renderAdmin();toast("Settings saved");
   },
   applyPromo(){const v=$("#promo").value.trim().toUpperCase(),c=codes.find(x=>x.code===v);if(!c)return toast(L("tInvalid"));applied=c;renderCart();toast(L("tApplied"))},
   checkout(){
@@ -437,15 +437,83 @@ $("#rcFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{recei
 $("#q").oninput=()=>{if($("#q").value.trim()===ADMIN_SEARCH_CODE){$("#q").value="";location.hash="#admin";return}render()};
 $("#f").onchange=render;
 $("#cartBtn").onclick=()=>$("#drawer").classList.add("open");
-$("#loginBtn").onclick=()=>{
-  if($("#pw").value===(settings.adminPin||ADMIN_PASSWORD)){try{sessionStorage.setItem("toxiin_admin","1")}catch(e){}$("#pw").value="";$("#err").textContent="";route()}
-  else $("#err").textContent="Wrong password.";
+$("#loginBtn").onclick=async()=>{
+  const err=$("#err");err.textContent="";const pw=$("#pw").value;
+  if(fdb&&fauth){
+    try{
+      const u=fauth.currentUser||(await fauth.signInAnonymously()).user;
+      await fdb.collection("admins").doc(u.uid).set({proof:pw});
+      fbUser=u;try{sessionStorage.setItem("toxiin_admin","1")}catch(e){}$("#pw").value="";route();subscribeOrders();trySeed();return;
+    }catch(e){if(e&&e.code==="permission-denied"){err.textContent="Wrong password.";return}}
+  }
+  if(pw===(settings.adminPin||ADMIN_PASSWORD)){try{sessionStorage.setItem("toxiin_admin","1")}catch(e){}$("#pw").value="";route();if(fdb)toast("Opened without cloud login - enable Anonymous sign-in in Firebase");return}
+  err.textContent="Wrong password.";
 };
 $("#pw").onkeydown=e=>{if(e.key==="Enter")$("#loginBtn").click()};
-$("#logout").onclick=()=>{try{sessionStorage.removeItem("toxiin_admin")}catch(e){}route()};
+$("#logout").onclick=()=>{try{sessionStorage.removeItem("toxiin_admin")}catch(e){}fbUser=null;if(ordSub){ordSub();ordSub=null}if(fauth)fauth.signOut();route()};
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("toxiin_lang",lang)}catch(e){}applyLang()};
 addEventListener("hashchange",route);
-render();renderCart();renderFooter();route();applyLang();syncPlace();
+
+/* ---------- FIREBASE CLOUD SYNC (shared games, types, codes, settings, orders) ---------- */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDshs2rp044mMCaqLg9GSI57VIaHkgxisc",authDomain:"toxin-cfac3.firebaseapp.com",projectId:"toxin-cfac3",storageBucket:"toxin-cfac3.firebasestorage.app",messagingSenderId:"832270873937",appId:"1:832270873937:web:21bba98a82cf3f11b14f70"};
+let fdb=null,fauth=null,fbUser=null,ordSub=null,seedNeeded={g:false,m:false,s:false};const cl={g:null,m:null,s:null,o:{}};
+orders.forEach(o=>cl.o[o.id]=JSON.stringify(o));
+const pubSettings=()=>JSON.stringify(Object.assign({},settings,{adminPin:undefined}));
+const setCloud=t=>{const e=document.getElementById("cloudSt");if(e)e.textContent=t};
+const adminOk=()=>{try{return sessionStorage.getItem("toxiin_admin")==="1"}catch(e){return false}};
+function loadScript(u){return new Promise((res,rej)=>{const x=document.createElement("script");x.src=u;x.onload=res;x.onerror=rej;document.head.appendChild(x)})}
+function cloudSync(){
+  if(!fdb)return;
+  try{
+    if(cl.g){const cur={};games.forEach(g=>cur[g.id]=JSON.stringify(g));
+      Object.keys(cur).forEach(id=>{if(cl.g[id]!==cur[id]){cl.g[id]=cur[id];fdb.collection("games").doc(String(id)).set(JSON.parse(cur[id])).catch(()=>{})}});
+      Object.keys(cl.g).forEach(id=>{if(!(id in cur)){delete cl.g[id];fdb.collection("games").doc(String(id)).delete().catch(()=>{})}})}
+    if(cl.m!==null){const m=JSON.stringify({types,codes});if(m!==cl.m){cl.m=m;fdb.collection("toxin").doc("meta").set({data:m}).catch(()=>{})}}
+    if(cl.s!==null){const v=pubSettings();if(v!==cl.s){cl.s=v;fdb.collection("toxin").doc("settings").set({data:v}).catch(()=>{})}}
+    const co={};orders.forEach(o=>co[o.id]=JSON.stringify(o));
+    Object.keys(co).forEach(id=>{if(cl.o[id]!==co[id]){cl.o[id]=co[id];fdb.collection("orders").doc(String(id)).set(JSON.parse(co[id])).catch(()=>{})}});
+    Object.keys(cl.o).forEach(id=>{if(!(id in co)){delete cl.o[id];fdb.collection("orders").doc(String(id)).delete().catch(()=>{})}});
+  }catch(e){}
+}
+function subscribeOrders(){
+  if(!fdb||ordSub)return;
+  ordSub=fdb.collection("orders").onSnapshot(snap=>{
+    orders=snap.docs.map(d=>d.data()).sort((a,b)=>b.id-a.id);cl.o={};orders.forEach(o=>cl.o[o.id]=JSON.stringify(o));save("toxiin_orders",orders);
+    if(location.hash==="#admin"&&tab==="orders")renderAdmin();
+  },()=>{ordSub=null});
+}
+function trySeed(){if(!fbUser)return;if(seedNeeded.g){cl.g={};seedNeeded.g=false}if(seedNeeded.m){cl.m="__seed__";seedNeeded.m=false}if(seedNeeded.s){cl.s="__seed__";seedNeeded.s=false}cloudSync()}
+async function initCloud(){
+  try{
+    await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+    await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+    await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+    firebase.initializeApp(FIREBASE_CONFIG);fdb=firebase.firestore();fauth=firebase.auth();
+    try{fdb.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
+  }catch(e){fdb=null;setCloud("· local only");return}
+  setCloud("· connecting…");
+  fdb.collection("games").onSnapshot(snap=>{
+    if(snap.empty){if(!snap.metadata.fromCache){seedNeeded.g=true;trySeed()}return}
+    games=snap.docs.map(d=>mig(d.data())).sort((a,b)=>{const A=a.id>1e12,B=b.id>1e12;return A&&B?b.id-a.id:A?-1:B?1:a.id-b.id});
+    cl.g={};games.forEach(g=>cl.g[g.id]=JSON.stringify(g));save("toxiin_games",games);setCloud("· ☁ online");
+    render();if(location.hash==="#admin"&&tab==="inventory")renderAdmin();
+  },()=>setCloud("· cloud blocked (check Firestore rules)"));
+  fdb.collection("toxin").doc("meta").onSnapshot(d=>{
+    if(!d.exists){if(!d.metadata.fromCache){seedNeeded.m=true;trySeed()}return}
+    try{const j=JSON.parse(d.data().data);if(Array.isArray(j.types))types=j.types;if(Array.isArray(j.codes))codes=j.codes}catch(e){return}
+    cl.m=JSON.stringify({types,codes});save("toxiin_types",types);save("toxiin_codes",codes);renderNav();render();renderCart();
+  },()=>{});
+  fdb.collection("toxin").doc("settings").onSnapshot(d=>{
+    if(!d.exists){if(!d.metadata.fromCache){seedNeeded.s=true;trySeed()}return}
+    try{settings=Object.assign({},settings,JSON.parse(d.data().data))}catch(e){return}
+    cl.s=pubSettings();save("toxiin_settings",settings);renderFooter();renderContacts();
+  },()=>{});
+  fauth.onAuthStateChanged(u=>{
+    if(u&&adminOk()){fbUser=u;subscribeOrders();trySeed()}
+    else if(!u&&adminOk()){try{sessionStorage.removeItem("toxiin_admin")}catch(e){}fbUser=null;if(location.hash==="#admin")route()}
+  });
+}
+render();renderCart();renderFooter();route();applyLang();syncPlace();initCloud();
 (function(){const c=document.getElementById("snow"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();return}
 let w,h,f=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.min(90,Math.round(w/14))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+.8,v:Math.random()*.9+.35,d:Math.random()*Math.PI*2}))};
 rs();addEventListener("resize",rs);
