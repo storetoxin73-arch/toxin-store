@@ -1,1752 +1,2082 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060806">
-<title>TOXIN STORE | PS4 & PS5 Games</title>
-
-<style>
-:root{
- --green:#a6ff00;
- --dark:#060806;
- --card:#101510;
- --line:#25331f;
- --text:#f5f7f2;
- --muted:#a0ad98;
- --red:#ff5353;
- color-scheme:dark;
-}
-
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:
- radial-gradient(ellipse at top,#17310e,transparent 65%),
- var(--dark);
- color:var(--text);
- font-family:Arial,Tahoma,sans-serif;
- min-height:100vh;
-}
-
-button,input,select{
- font:inherit;
-}
-
-button,a{
- -webkit-tap-highlight-color:transparent;
-}
-
-button{
- cursor:pointer;
- background:var(--green);
- color:#081000;
- border:0;
- padding:12px 17px;
- border-radius:12px;
- font-weight:800;
- transition:.2s;
-}
-
-button:hover{
- transform:translateY(-2px);
- box-shadow:0 0 22px #a6ff0035;
-}
-
-button:disabled{
- opacity:.4;
- cursor:not-allowed;
- transform:none;
-}
-
-input,select{
- background:#0b100a;
- color:white;
- border:1px solid var(--line);
- padding:13px;
- border-radius:12px;
- min-width:0;
-}
-
-input:focus,select:focus{
- outline:2px solid var(--green);
-}
-
-a{
- text-decoration:none;
- color:inherit;
-}
-
-[hidden]{
- display:none!important;
-}
-
-.container{
- width:min(1200px,92%);
- margin:auto;
-}
-
-.green{color:var(--green)}
-.muted{color:var(--muted);font-size:14px}
-
-.ghost{
- background:#111a0e;
- color:var(--green);
- border:1px solid #354c26;
-}
-
-.danger{
- background:#401b1b;
- color:#ff8787;
-}
-
-header{
- position:sticky;
- top:0;
- background:#060806ed;
- border-bottom:1px solid var(--line);
- backdrop-filter:blur(15px);
- z-index:10;
-}
-
-.header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- min-height:76px;
-}
-
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
- font-weight:1000;
- font-size:23px;
- letter-spacing:-1px;
- white-space:nowrap;
-}
-
-.logo{
- width:48px;
- height:48px;
- border-radius:50%;
- background:
- url("toxin.jpg") center center/188% no-repeat,
- #121e0f;
- border:2px solid var(--green);
- box-shadow:0 0 18px #a6ff0040;
-}
-
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- align-items:center;
-}
-
-.hero{
- min-height:460px;
- margin-top:30px;
- border-radius:26px;
- border:1px solid #a6ff0038;
- display:flex;
- flex-direction:column;
- align-items:flex-start;
- justify-content:center;
- padding:clamp(25px,6vw,75px);
- overflow:hidden;
-
- background:
- linear-gradient(90deg,
- #060806 5%,
- #060806ee 32%,
- #06080655 63%,
- transparent),
- url("toxin.jpg") right center/64% auto no-repeat,
- #101b0b;
-}
-
-[dir=rtl] .hero{
- background:
- linear-gradient(270deg,
- #060806 5%,
- #060806ee 32%,
- #06080655 63%,
- transparent),
- url("toxin.jpg") left center/64% auto no-repeat,
- #101b0b;
-}
-
-.hero h1{
- font-size:clamp(43px,7vw,87px);
- line-height:1;
- margin:18px 0;
- font-weight:1000;
- letter-spacing:-3px;
- font-style:italic;
-}
-
-[dir=rtl] .hero h1{
- letter-spacing:0;
- line-height:1.3;
-}
-
-.hero p{
- color:#c1cbb9;
- line-height:1.8;
- max-width:430px;
- font-size:17px;
-}
-
-.eyebrow{
- font-weight:800;
- font-size:12px;
- color:var(--green);
- letter-spacing:2px;
-}
-
-.benefits{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin:20px 0 40px;
-}
-
-.benefits div{
- background:var(--card);
- border:1px solid var(--line);
- padding:18px 8px;
- text-align:center;
- border-radius:14px;
- font-size:14px;
-}
-
-.toolbar{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin:18px 0;
-}
-
-.toolbar input{
- flex:1 1 220px;
-}
-
-.tabs{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-bottom:22px;
-}
-
-.tabs button{
- border-radius:40px;
- font-size:14px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
- gap:18px;
- padding-bottom:60px;
-}
-
-.card{
- background:linear-gradient(160deg,#151d12,#0d110c);
- border-radius:19px;
- overflow:hidden;
- border:1px solid var(--line);
- display:flex;
- flex-direction:column;
- transition:.25s;
-}
-
-.card:hover{
- transform:translateY(-5px);
- border-color:var(--green);
- box-shadow:0 15px 35px #a6ff0015;
-}
-
-.cover{
- aspect-ratio:4/3;
- position:relative;
- overflow:hidden;
- display:grid;
- place-items:center;
- background:
- radial-gradient(circle at 30% 20%,#315b18,#0a1007);
-}
-
-.cover img{
- width:100%;
- height:100%;
- position:absolute;
- inset:0;
- object-fit:cover;
- transition:.35s;
-}
-
-.card:hover img{
- transform:scale(1.045);
-}
-
-.placeholder{
- font-size:64px;
- opacity:.4;
- color:var(--green);
-}
-
-.badge{
- position:absolute;
- bottom:10px;
- inset-inline-start:10px;
- padding:6px 10px;
- border:1px solid #ffffff35;
- background:#000c;
- color:white;
- font-size:12px;
- border-radius:8px;
-}
-
-.heart{
- position:absolute;
- top:10px;
- inset-inline-end:10px;
- background:#000b;
- color:white;
- padding:7px 11px;
- font-size:21px;
-}
-
-.saved{
- color:var(--green);
-}
-
-.details{
- padding:17px;
- display:flex;
- flex-direction:column;
- gap:13px;
- flex:1;
-}
-
-.details h3{
- margin:0;
- font-size:19px;
- line-height:1.4;
-}
-
-.details select{
- width:100%;
- margin-top:auto;
-}
-
-.price{
- color:var(--green);
- font-size:22px;
- font-weight:900;
-}
-
-.panel{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:18px;
- padding:20px;
- margin:20px 0;
-}
-
-.form{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:14px;
-}
-
-.form label{
- display:flex;
- flex-direction:column;
- gap:7px;
- font-size:14px;
- color:var(--muted);
-}
-
-.row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- flex-wrap:wrap;
-}
-
-.item{
- padding:15px 0;
- border-bottom:1px solid var(--line);
-}
-
-dialog{
- background:#0d140a;
- color:white;
- border:1px solid #45672b;
- border-radius:22px;
- padding:23px;
- width:min(460px,94vw);
- max-height:90dvh;
- overflow:auto;
-}
-
-dialog::backdrop{
- background:#000b;
- backdrop-filter:blur(5px);
-}
-
-.wide{
- width:100%;
- margin-top:12px;
-}
-
-#toast{
- position:fixed;
- bottom:24px;
- left:50%;
- transform:translateX(-50%);
- background:var(--green);
- color:#071000;
- padding:13px 22px;
- font-weight:bold;
- border-radius:30px;
- z-index:30;
- text-align:center;
-}
-
-#snow{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:3;
-}
-
-footer{
- border-top:1px solid var(--line);
- padding:35px 16px;
- text-align:center;
-}
-
-@media(max-width:650px){
-
- .header{min-height:65px}
-
- .logo{
-  width:36px;
-  height:36px;
- }
-
- .brand{
-  font-size:17px;
-  gap:6px;
- }
-
- .actions button{
-  font-size:12px;
-  padding:10px;
- }
-
- .hero,[dir=rtl] .hero{
-  min-height:510px;
-  padding:23px;
-  justify-content:flex-end;
-  background:
-  linear-gradient(0deg,
-  #060806 0%,
-  #060806ef 32%,
-  #06080655 58%,
-  transparent 85%),
-  url("toxin.jpg") center top/100% auto no-repeat,
-  #101b0b;
- }
-
- .hero h1{
-  font-size:44px;
- }
-
- .hero p{font-size:15px}
-
- .benefits{
-  gap:6px;
-  margin-bottom:28px;
- }
-
- .benefits div{
-  padding:14px 5px;
-  font-size:12px;
- }
-
- .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
-
- .card{border-radius:14px}
-
- .details{
-  padding:11px;
-  gap:10px;
- }
-
- .details h3{font-size:15px}
-
- .details button,.details select{
-  padding:11px 6px;
-  font-size:12px;
- }
-
- .price{font-size:17px}
-
- .tabs button{
-  font-size:12px;
-  padding:10px 12px;
- }
-
- .cover{aspect-ratio:1/1}
-
- .heart{
-  font-size:17px;
-  padding:6px 9px;
- }
-}
-
-@media(max-width:350px){
- .grid{grid-template-columns:1fr}
- .brand{font-size:15px}
-}
-
-@media(prefers-reduced-motion:reduce){
- *{transition:none!important}
- #snow{display:none}
-}
-</style>
-</head>
-
-<body>
-
-<canvas id="snow" aria-hidden="true"></canvas>
-
-<header>
- <div class="container header">
-
-  <a class="brand" href="#" dir="ltr">
-   <span class="logo"></span>
-   <span>TO<span class="green">X</span>IN STORE</span>
-  </a>
-
-  <div class="actions">
-   <button class="ghost" id="language">العربية</button>
-   <button id="cartButton">
-    🛒 <span id="count">0</span>
-   </button>
-  </div>
-
- </div>
-</header>
-
-<main class="container" id="store">
-
- <section class="hero">
-
-  <div class="eyebrow">PLAYSTATION • EGYPT</div>
-
-  <h1>
-   <span id="hero1"></span><br>
-   <span class="green" id="hero2"></span>
-  </h1>
-
-  <p id="description"></p>
-
-  <div class="actions">
-   <button id="shop"></button>
-   <button id="contact" class="ghost">WhatsApp</button>
-  </div>
-
- </section>
-
- <section class="benefits">
-  <div id="benefit1"></div>
-  <div id="benefit2"></div>
-  <div id="benefit3"></div>
- </section>
-
- <section id="catalog" style="scroll-margin-top:90px">
-
-  <h2 id="catalogTitle"></h2>
-
-  <div class="toolbar">
-   <input id="search" type="search" maxlength="100">
-   <select id="sort">
-    <option value="default" id="featured"></option>
-    <option value="low" id="low"></option>
-    <option value="high" id="high"></option>
-   </select>
-  </div>
-
-  <div class="tabs" id="tabs"></div>
-
-  <p id="status" class="muted"></p>
-
-  <div class="grid" id="grid"></div>
-
- </section>
-
-</main>
-
-<main class="container" id="admin" hidden>
-
- <section id="loginPanel" class="panel"
- style="max-width:430px;margin:70px auto">
-
-  <h2>☣ Admin Login</h2>
-
-  <form id="loginForm">
-   <input class="wide" type="email" id="email"
-   placeholder="Administrator email"
-   autocomplete="username" required>
-
-   <input class="wide" type="password" id="password"
-   placeholder="Password"
-   autocomplete="current-password" required>
-
-   <button class="wide">Sign In</button>
-  </form>
-
-  <p id="loginError" style="color:#ff7777"></p>
-
-  <a href="#" class="green">← Back to store</a>
-
- </section>
-
- <section id="dashboard" hidden>
-
-  <div class="row">
-   <h2>TOXIN ADMIN</h2>
-   <div class="actions">
-    <a href="#" class="green">Store</a>
-    <button id="logout" class="danger">Logout</button>
-   </div>
-  </div>
-
-  <div class="panel">
-
-   <h3 id="editorTitle">Add Product</h3>
-
-   <form id="productForm">
-
-    <div class="form">
-
-     <label>Game title
-      <input id="title" maxlength="100" required>
-     </label>
-
-     <label>Game cover URL
-      <input id="image" type="url"
-      placeholder="https://..." maxlength="2000">
-     </label>
-
-     <label>Category
-      <select id="category">
-       <option value="game">Game</option>
-       <option value="subs">Subscription</option>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#060806" />
+    <title>TOXIN STORE | PS4 & PS5 Games</title>
+
+    <style>
+      :root {
+        --green: #a6ff00;
+        --dark: #060806;
+        --card: #101510;
+        --line: #25331f;
+        --text: #f5f7f2;
+        --muted: #a0ad98;
+        --red: #ff5353;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at top, #17310e, transparent 65%), var(--dark);
+        color: var(--text);
+        font-family: Arial, Tahoma, sans-serif;
+        min-height: 100vh;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        cursor: pointer;
+        background: var(--green);
+        color: #081000;
+        border: 0;
+        padding: 12px 17px;
+        border-radius: 12px;
+        font-weight: 800;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 22px #a6ff0035;
+      }
+
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      input,
+      select {
+        background: #0b100a;
+        color: white;
+        border: 1px solid var(--line);
+        padding: 13px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+
+      input:focus,
+      select:focus {
+        outline: 2px solid var(--green);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .container {
+        width: min(1200px, 92%);
+        margin: auto;
+      }
+
+      .green {
+        color: var(--green);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .ghost {
+        background: #111a0e;
+        color: var(--green);
+        border: 1px solid #354c26;
+      }
+
+      .danger {
+        background: #401b1b;
+        color: #ff8787;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        background: #060806ed;
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(15px);
+        z-index: 10;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 76px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 1000;
+        font-size: 23px;
+        letter-spacing: -1px;
+        white-space: nowrap;
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background:
+          url("toxin.jpg") center center/188% no-repeat,
+          #121e0f;
+        border: 2px solid var(--green);
+        box-shadow: 0 0 18px #a6ff0040;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .hero {
+        min-height: 460px;
+        margin-top: 30px;
+        border-radius: 26px;
+        border: 1px solid #a6ff0038;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: clamp(25px, 6vw, 75px);
+        overflow: hidden;
+
+        background:
+          linear-gradient(
+            90deg,
+            #060806 5%,
+            #060806ee 32%,
+            #06080655 63%,
+            transparent
+          ),
+          url("toxin.jpg") right center/64% auto no-repeat,
+          #101b0b;
+      }
+
+      [dir="rtl"] .hero {
+        background:
+          linear-gradient(
+            270deg,
+            #060806 5%,
+            #060806ee 32%,
+            #06080655 63%,
+            transparent
+          ),
+          url("toxin.jpg") left center/64% auto no-repeat,
+          #101b0b;
+      }
+
+      .hero h1 {
+        font-size: clamp(43px, 7vw, 87px);
+        line-height: 1;
+        margin: 18px 0;
+        font-weight: 1000;
+        letter-spacing: -3px;
+        font-style: italic;
+      }
+
+      [dir="rtl"] .hero h1 {
+        letter-spacing: 0;
+        line-height: 1.3;
+      }
+
+      .hero p {
+        color: #c1cbb9;
+        line-height: 1.8;
+        max-width: 430px;
+        font-size: 17px;
+      }
+
+      .eyebrow {
+        font-weight: 800;
+        font-size: 12px;
+        color: var(--green);
+        letter-spacing: 2px;
+      }
+
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 20px 0 40px;
+      }
+
+      .benefits div {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 18px 8px;
+        text-align: center;
+        border-radius: 14px;
+        font-size: 14px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+
+      .toolbar input {
+        flex: 1 1 220px;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .tabs button {
+        border-radius: 40px;
+        font-size: 14px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+        gap: 18px;
+        padding-bottom: 60px;
+      }
+
+      .card {
+        background: linear-gradient(160deg, #151d12, #0d110c);
+        border-radius: 19px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        transition: 0.25s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--green);
+        box-shadow: 0 15px 35px #a6ff0015;
+      }
+
+      .cover {
+        aspect-ratio: 4/3;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 30% 20%, #315b18, #0a1007);
+      }
+
+      .cover img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+        transition: 0.35s;
+      }
+
+      .card:hover img {
+        transform: scale(1.045);
+      }
+
+      .placeholder {
+        font-size: 64px;
+        opacity: 0.4;
+        color: var(--green);
+      }
+
+      .badge {
+        position: absolute;
+        bottom: 10px;
+        inset-inline-start: 10px;
+        padding: 6px 10px;
+        border: 1px solid #ffffff35;
+        background: #000c;
+        color: white;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+
+      .heart {
+        position: absolute;
+        top: 10px;
+        inset-inline-end: 10px;
+        background: #000b;
+        color: white;
+        padding: 7px 11px;
+        font-size: 21px;
+      }
+
+      .saved {
+        color: var(--green);
+      }
+
+      .details {
+        padding: 17px;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        flex: 1;
+      }
+
+      .details h3 {
+        margin: 0;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+
+      .details select {
+        width: 100%;
+        margin-top: auto;
+      }
+
+      .price {
+        color: var(--green);
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+      }
+
+      .form label {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .item {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      dialog {
+        background: #0d140a;
+        color: white;
+        border: 1px solid #45672b;
+        border-radius: 22px;
+        padding: 23px;
+        width: min(460px, 94vw);
+        max-height: 90dvh;
+        overflow: auto;
+      }
+
+      dialog::backdrop {
+        background: #000b;
+        backdrop-filter: blur(5px);
+      }
+
+      .wide {
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--green);
+        color: #071000;
+        padding: 13px 22px;
+        font-weight: bold;
+        border-radius: 30px;
+        z-index: 30;
+        text-align: center;
+      }
+
+      #snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 35px 16px;
+        text-align: center;
+      }
+
+      @media (max-width: 650px) {
+        .header {
+          min-height: 65px;
+        }
+
+        .logo {
+          width: 36px;
+          height: 36px;
+        }
+
+        .brand {
+          font-size: 17px;
+          gap: 6px;
+        }
+
+        .actions button {
+          font-size: 12px;
+          padding: 10px;
+        }
+
+        .hero,
+        [dir="rtl"] .hero {
+          min-height: 510px;
+          padding: 23px;
+          justify-content: flex-end;
+          background:
+            linear-gradient(
+              0deg,
+              #060806 0%,
+              #060806ef 32%,
+              #06080655 58%,
+              transparent 85%
+            ),
+            url("toxin.jpg") center top/100% auto no-repeat,
+            #101b0b;
+        }
+
+        .hero h1 {
+          font-size: 44px;
+        }
+
+        .hero p {
+          font-size: 15px;
+        }
+
+        .benefits {
+          gap: 6px;
+          margin-bottom: 28px;
+        }
+
+        .benefits div {
+          padding: 14px 5px;
+          font-size: 12px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .card {
+          border-radius: 14px;
+        }
+
+        .details {
+          padding: 11px;
+          gap: 10px;
+        }
+
+        .details h3 {
+          font-size: 15px;
+        }
+
+        .details button,
+        .details select {
+          padding: 11px 6px;
+          font-size: 12px;
+        }
+
+        .price {
+          font-size: 17px;
+        }
+
+        .tabs button {
+          font-size: 12px;
+          padding: 10px 12px;
+        }
+
+        .cover {
+          aspect-ratio: 1/1;
+        }
+
+        .heart {
+          font-size: 17px;
+          padding: 6px 9px;
+        }
+      }
+
+      @media (max-width: 350px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .brand {
+          font-size: 15px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+        #snow {
+          display: none;
+        }
+      }
+      /* ===== TOXIN STORE ORIGINAL BRANDING ===== */
+
+      :root {
+        --green: #a6ff00;
+        --dark: #050805;
+        --card: #0d150b;
+        --line: #263e1b;
+      }
+
+      .logo,
+      .main-logo,
+      .admin-logo {
+        display: block;
+        background-image: url("./toxin.jpg");
+        background-position: center center;
+        background-size: 188%;
+        background-repeat: no-repeat;
+        background-color: #080e06;
+        border-radius: 50%;
+        border: 2px solid #a6ff00;
+
+        box-shadow:
+          0 0 12px #a6ff0044,
+          0 0 35px #a6ff0025;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        flex-shrink: 0;
+      }
+
+      .main-logo {
+        width: min(235px, 55vw);
+        aspect-ratio: 1;
+        margin: 0 auto 18px;
+
+        border: 3px solid #a6ff00;
+
+        box-shadow:
+          0 0 35px #a6ff0055,
+          0 0 85px #69ff0025;
+      }
+
+      .admin-logo {
+        width: 105px;
+        height: 105px;
+        margin: 0 auto 18px;
+      }
+
+      .hero,
+      [dir="rtl"] .hero {
+        position: relative;
+        min-height: auto;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        padding: 48px 18px;
+
+        background:
+          linear-gradient(180deg, #050805b5, #050805de),
+          url("./toxin.jpg") center center/cover no-repeat;
+      }
+
+      .hero h1 {
+        font-size: clamp(40px, 7vw, 72px);
+        font-style: normal;
+        letter-spacing: -2px;
+        margin: 12px 0;
+      }
+
+      .hero p {
+        max-width: 570px;
+        margin: 10px auto 22px;
+      }
+
+      .hero .actions {
+        justify-content: center;
+      }
+
+      #loginPanel {
+        text-align: center;
+        border-color: #426721;
+        box-shadow: 0 0 55px #a6ff0010;
+      }
+
+      #loginPanel h2 {
+        color: var(--green);
+      }
+
+      #dashboard {
+        max-width: 1050px;
+        margin: 30px auto;
+      }
+
+      .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+
+        background: #0d150b;
+        padding: 7px;
+
+        border: 1px solid #263e1b;
+        border-radius: 15px;
+
+        margin: 20px 0;
+      }
+
+      .admin-tabs button {
+        padding: 11px 17px;
+        color: #a0b394;
+        background: transparent;
+        font-size: 14px;
+        border-radius: 10px;
+      }
+
+      .admin-tabs button.active {
+        background: #a6ff00;
+        color: #071000;
+      }
+
+      .admin-tabs button:hover {
+        color: #a6ff00;
+        background: #a6ff0015;
+        box-shadow: none;
+      }
+
+      .admin-tabs button.active:hover {
+        background: #a6ff00;
+        color: #071000;
+      }
+
+      .admin-status {
+        font-size: 13px;
+        color: #a6ff00;
+      }
+
+      @media (max-width: 600px) {
+        .logo {
+          height: 38px;
+          width: 38px;
+        }
+
+        .main-logo {
+          width: 180px;
+        }
+
+        .hero {
+          padding: 35px 16px;
+        }
+
+        .admin-tabs button {
+          font-size: 12px;
+          padding: 10px 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <header>
+      <div class="container header">
+        <a class="brand" href="#" dir="ltr">
+          <span class="logo"></span>
+          <span>TO<span class="green">X</span>IN STORE</span>
+        </a>
+
+        <div class="actions">
+          <button class="ghost" id="language">العربية</button>
+          <button id="cartButton">🛒 <span id="count">0</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="store">
+      <section class="hero">
+        <div class="eyebrow">PLAYSTATION • EGYPT</div>
+
+        <h1>
+          <span id="hero1"></span><br />
+          <span class="green" id="hero2"></span>
+        </h1>
+
+        <p id="description"></p>
+
+        <div class="actions">
+          <button id="shop"></button>
+          <button id="contact" class="ghost">WhatsApp</button>
+        </div>
+      </section>
+
+      <section class="benefits">
+        <div id="benefit1"></div>
+        <div id="benefit2"></div>
+        <div id="benefit3"></div>
+      </section>
+
+      <section id="catalog" style="scroll-margin-top: 90px">
+        <h2 id="catalogTitle"></h2>
+
+        <div class="toolbar">
+          <input id="search" type="search" maxlength="100" />
+          <select id="sort">
+            <option value="default" id="featured"></option>
+            <option value="low" id="low"></option>
+            <option value="high" id="high"></option>
+          </select>
+        </div>
+
+        <div class="tabs" id="tabs"></div>
+
+        <p id="status" class="muted"></p>
+
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+
+    <main class="container" id="admin" hidden>
+      <section
+        id="loginPanel"
+        class="panel"
+        style="max-width: 430px; margin: 70px auto"
+      >
+        <h2>☣ Admin Login</h2>
+
+        <form id="loginForm">
+          <input
+            class="wide"
+            type="email"
+            id="email"
+            placeholder="Administrator email"
+            autocomplete="username"
+            required
+          />
+
+          <input
+            class="wide"
+            type="password"
+            id="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button class="wide">Sign In</button>
+        </form>
+
+        <p id="loginError" style="color: #ff7777"></p>
+
+        <a href="#" class="green">← Back to store</a>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="row">
+          <h2>TOXIN ADMIN</h2>
+          <div class="actions">
+            <a href="#" class="green">Store</a>
+            <button id="logout" class="danger">Logout</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 id="editorTitle">Add Product</h3>
+
+          <form id="productForm">
+            <div class="form">
+              <label
+                >Game title
+                <input id="title" maxlength="100" required />
+              </label>
+
+              <label
+                >Game cover URL
+                <input
+                  id="image"
+                  type="url"
+                  placeholder="https://..."
+                  maxlength="2000"
+                />
+              </label>
+
+              <label
+                >Category
+                <select id="category">
+                  <option value="game">Game</option>
+                  <option value="subs">Subscription</option>
+                </select>
+              </label>
+
+              <label
+                >Console
+                <select id="platform">
+                  <option>PS5</option>
+                  <option>PS4</option>
+                  <option>PS4 &amp; PS5</option>
+                </select>
+              </label>
+
+              <label
+                >Primary / 1 Month price
+                <input id="p" type="number" min="1" max="1000000" required />
+              </label>
+
+              <label
+                >Secondary / 3 Months price
+                <input id="s" type="number" min="1" max="1000000" required />
+              </label>
+
+              <label
+                >1 Year price (optional)
+                <input id="y" type="number" min="0" max="1000000" value="0" />
+              </label>
+
+              <label
+                >Primary / 1 Month stock
+                <input
+                  id="ps"
+                  type="number"
+                  min="0"
+                  max="100000"
+                  value="10"
+                  required
+                />
+              </label>
+
+              <label
+                >Secondary / 3 Months stock
+                <input
+                  id="ss"
+                  type="number"
+                  min="0"
+                  max="100000"
+                  value="10"
+                  required
+                />
+              </label>
+
+              <label
+                >1 Year stock
+                <input id="ys" type="number" min="0" max="100000" value="0" />
+              </label>
+            </div>
+
+            <img
+              id="preview"
+              hidden
+              alt="Cover preview"
+              style="width: 130px; margin-top: 15px; border-radius: 12px"
+            />
+
+            <div class="actions" style="margin-top: 20px">
+              <button id="saveProduct">Save Product</button>
+
+              <button type="button" class="ghost" id="cancelEdit">Clear</button>
+            </div>
+          </form>
+
+          <p id="adminMessage" role="status"></p>
+        </div>
+
+        <div class="panel">
+          <h3>Inventory</h3>
+          <div id="inventory"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="cartDialog">
+      <div class="row">
+        <h2 id="cartTitle"></h2>
+        <button class="ghost" id="closeCart">✕</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="row" style="margin-top: 20px">
+        <strong id="totalLabel"></strong>
+        <strong id="total" class="green"></strong>
+      </div>
+
+      <p id="orderNotice" class="muted"></p>
+
+      <select id="payment" class="wide">
+        <option>InstaPay</option>
+        <option>Vodafone Cash</option>
+        <option>Telda</option>
       </select>
-     </label>
 
-     <label>Console
-      <select id="platform">
-       <option>PS5</option>
-       <option>PS4</option>
-       <option>PS4 &amp; PS5</option>
-      </select>
-     </label>
+      <button id="checkout" class="wide"></button>
+    </dialog>
+
+    <div id="toast" role="status" hidden></div>
+
+    <footer>
+      <strong>TO<span class="green">X</span>IN STORE</strong>
+
+      <p class="muted">© 2026 TOXIN STORE. All Rights Reserved.</p>
+
+      <small class="muted">Created by LSB</small>
+    </footer>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged,
+        setPersistence,
+        browserSessionPersistence,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+      import {
+        getFirestore,
+        collection,
+        onSnapshot,
+        addDoc,
+        setDoc,
+        deleteDoc,
+        doc,
+        getDoc,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDshs2rp044mMCaqLg9GSI57VIaHkgxisc",
+        authDomain: "toxin-cfac3.firebaseapp.com",
+        projectId: "toxin-cfac3",
+        storageBucket: "toxin-cfac3.firebasestorage.app",
+        messagingSenderId: "832270873937",
+        appId: "1:832270873937:web:21bba98a82cf3f11b14f70",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      const productsRef = collection(db, "storeProductsV2");
+
+      const WHATSAPP = "201552587027";
+
+      const $ = (id) => document.getElementById(id);
+
+      let products = [];
+      let editing = null;
+      let admin = false;
+      let filter = "all";
+      let connected = false;
+      let toastTimer;
+
+      function read(key, fallback) {
+        try {
+          return JSON.parse(localStorage.getItem(key)) ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function save(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {}
+      }
+
+      let arabic = read("toxin2_lang", "en") === "ar";
+
+      let storedCart = read("toxin2_cart", []);
+
+      let cart = Array.isArray(storedCart)
+        ? storedCart
+            .filter(
+              (x) =>
+                x &&
+                typeof x.id === "string" &&
+                ["p", "s", "y"].includes(x.option),
+            )
+            .slice(0, 20)
+        : [];
+
+      let savedFavorites = read("toxin2_favorites", []);
+
+      let favorites = new Set(
+        Array.isArray(savedFavorites) ? savedFavorites : [],
+      );
+
+      const tr = (en, ar) => (arabic ? ar : en);
+
+      function money(value) {
+        return (
+          Number(value).toLocaleString(arabic ? "ar-EG" : "en-EG") +
+          tr(" EGP", " ج.م")
+        );
+      }
+
+      function node(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+
+      function toast(message) {
+        clearTimeout(toastTimer);
+        $("toast").textContent = message;
+        $("toast").hidden = false;
+        toastTimer = setTimeout(() => {
+          $("toast").hidden = true;
+        }, 2200);
+      }
+
+      function validImage(value) {
+        if (!value) return false;
+
+        try {
+          const url = new URL(value);
+          return url.protocol === "https:" && !url.username && !url.password;
+        } catch {
+          return false;
+        }
+      }
+
+      function getProduct(id) {
+        return products.find((p) => p.id === id);
+      }
+
+      function options(product) {
+        const labels =
+          product.category === "subs"
+            ? {
+                p: tr("1 Month", "شهر"),
+                s: tr("3 Months", "٣ شهور"),
+                y: tr("1 Year", "سنة"),
+              }
+            : {
+                p: tr("Primary", "برايمري"),
+                s: tr("Secondary", "سكندري"),
+              };
+
+        return Object.entries(labels)
+          .filter(([key]) => product[key] > 0)
+          .map(([key, label]) => ({
+            key,
+            label,
+            price: product[key],
+            stock: product[key + "s"] || 0,
+          }));
+      }
+
+      function language() {
+        document.documentElement.lang = arabic ? "ar" : "en";
+        document.documentElement.dir = arabic ? "rtl" : "ltr";
+
+        const texts = {
+          language: tr("العربية", "English"),
+          hero1: tr("PLAY MORE.", "العب أكتر."),
+          hero2: tr("PAY LESS.", "وادفع أقل."),
+          description: tr(
+            "Discover PlayStation games and subscriptions. Choose your next adventure with TOXIN STORE.",
+            "اكتشف ألعاب واشتراكات البلايستيشن. اختار لعبتك وابدأ مغامرتك مع توكسين ستور.",
+          ),
+          shop: tr("SHOP NOW →", "تسوق الآن ←"),
+          benefit1: tr("⚡ Digital Delivery", "⚡ توصيل رقمي"),
+          benefit2: tr("◈ Local Payments", "◈ دفع محلي"),
+          benefit3: tr("🎧 Order Support", "🎧 دعم الطلبات"),
+          catalogTitle: tr("Explore Games", "تصفح الألعاب"),
+          featured: tr("Featured", "المميزة"),
+          low: tr("Lowest Price", "الأقل سعراً"),
+          high: tr("Highest Price", "الأعلى سعراً"),
+          cartTitle: tr("Your Cart", "سلتك"),
+          totalLabel: tr("Estimated Total", "الإجمالي المتوقع"),
+          checkout: tr("Order on WhatsApp", "اطلب عبر واتساب"),
+          orderNotice: tr(
+            "Confirm the final price, stock and payment details with the store before transferring money.",
+            "تأكد من السعر النهائي والتوفر وبيانات الدفع مع المتجر قبل تحويل أي مبلغ.",
+          ),
+        };
+
+        for (const [id, text] of Object.entries(texts)) {
+          $(id).textContent = text;
+        }
+
+        $("search").placeholder = tr("Search games…", "ابحث عن لعبة…");
+
+        $("search").setAttribute("aria-label", $("search").placeholder);
+
+        $("sort").setAttribute("aria-label", tr("Sort", "ترتيب"));
+
+        renderTabs();
+        render();
+        renderCart();
+      }
+
+      function renderTabs() {
+        $("tabs").replaceChildren();
+
+        const list = [
+          ["all", tr("All", "الكل")],
+          ["PS5", "PS5"],
+          ["PS4", "PS4"],
+          ["subs", "PS Plus"],
+          ["favorites", tr("♡ Wishlist", "♡ المفضلة")],
+        ];
+
+        for (const [key, label] of list) {
+          const b = node("button", filter === key ? "" : "ghost", label);
+
+          b.onclick = () => {
+            filter = key;
+            renderTabs();
+            render();
+          };
+
+          $("tabs").append(b);
+        }
+      }
+
+      function render() {
+        const grid = $("grid");
+        grid.replaceChildren();
+
+        const q = $("search").value.trim().toLowerCase();
+
+        let list = products.filter((p) => {
+          const matches =
+            filter === "all" ||
+            (filter === "favorites" && favorites.has(p.id)) ||
+            (filter === "subs" && p.category === "subs") ||
+            (["PS4", "PS5"].includes(filter) &&
+              p.category === "game" &&
+              p.platform.includes(filter));
+
+          return matches && p.title.toLowerCase().includes(q);
+        });
+
+        const sort = $("sort").value;
+
+        if (sort !== "default") {
+          const min = (p) => Math.min(...options(p).map((o) => o.price));
+
+          list.sort((a, b) =>
+            sort === "low" ? min(a) - min(b) : min(b) - min(a),
+          );
+        }
+
+        if (!list.length && connected) {
+          grid.append(
+            node("p", "muted", tr("No products found.", "لا توجد منتجات.")),
+          );
+        }
+
+        for (const p of list) {
+          const card = node("article", "card");
+          const cover = node("div", "cover");
+
+          cover.append(node("span", "placeholder", "☣"));
+
+          if (validImage(p.image)) {
+            const image = node("img");
+
+            image.src = p.image;
+            image.alt = p.title;
+            image.loading = "lazy";
+            image.referrerPolicy = "no-referrer";
+            image.onerror = () => image.remove();
+
+            cover.append(image);
+          }
+
+          const heart = node(
+            "button",
+            "heart" + (favorites.has(p.id) ? " saved" : ""),
+            favorites.has(p.id) ? "♥" : "♡",
+          );
+
+          heart.setAttribute(
+            "aria-label",
+            tr("Wishlist: ", "المفضلة: ") + p.title,
+          );
+
+          heart.onclick = () => {
+            if (favorites.has(p.id)) {
+              favorites.delete(p.id);
+            } else {
+              favorites.add(p.id);
+            }
+
+            save("toxin2_favorites", [...favorites]);
+            render();
+          };
+
+          cover.append(node("span", "badge", p.platform), heart);
+
+          const details = node("div", "details");
+          const title = node("h3", "", p.title);
+
+          title.dir = "auto";
+
+          const select = node("select");
+          select.setAttribute("aria-label", p.title);
+
+          const choices = options(p);
+
+          for (const o of choices) {
+            const opt = node(
+              "option",
+              "",
+              o.label + (o.stock < 1 ? tr(" — Sold out", " — نفد") : ""),
+            );
+
+            opt.value = o.key;
+            opt.disabled = o.stock < 1;
+
+            select.append(opt);
+          }
+
+          const available = choices.find((o) => o.stock > 0);
+
+          if (available) select.value = available.key;
+
+          const price = node("div", "price");
+
+          const add = node(
+            "button",
+            "",
+            available
+              ? tr("+ Add to cart", "+ أضف للسلة")
+              : tr("Sold out", "نفدت الكمية"),
+          );
+
+          add.disabled = !available || !connected;
+
+          const updatePrice = () => {
+            price.textContent = available
+              ? money(p[select.value])
+              : tr("Unavailable", "غير متاح");
+          };
+
+          select.onchange = updatePrice;
+
+          updatePrice();
+
+          add.onclick = () => {
+            const option = select.value;
+
+            const qty = cart.filter(
+              (x) => x.id === p.id && x.option === option,
+            ).length;
+
+            if (qty >= p[option + "s"]) {
+              return toast(tr("No more stock", "لا توجد كمية إضافية"));
+            }
+
+            if (cart.length >= 20) {
+              return toast(tr("Cart limit reached", "وصلت للحد الأقصى"));
+            }
+
+            cart.push({ id: p.id, option });
+
+            save("toxin2_cart", cart);
+
+            renderCart();
+
+            toast(tr("✓ Added to cart", "✓ تمت الإضافة للسلة"));
+          };
+
+          details.append(title, select, price, add);
+
+          card.append(cover, details);
+          grid.append(card);
+        }
+      }
+
+      function cartLines() {
+        return cart.map((item) => {
+          const product = getProduct(item.id);
+
+          if (!product) return null;
+
+          const option = options(product).find((o) => o.key === item.option);
+
+          if (!option) return null;
+
+          return { product, option };
+        });
+      }
+
+      function renderCart() {
+        $("cartItems").replaceChildren();
+        $("count").textContent = cart.length;
+
+        let total = 0;
+        let valid = connected && cart.length > 0;
+
+        if (!cart.length) {
+          $("cartItems").append(
+            node("p", "muted", tr("Your cart is empty.", "سلتك فارغة.")),
+          );
+        }
+
+        cartLines().forEach((line, index) => {
+          const row = node("div", "row item");
+          const info = node("div");
+
+          if (!line) {
+            valid = false;
+
+            info.append(
+              node(
+                "span",
+                "muted",
+                tr("Product unavailable", "المنتج غير متاح"),
+              ),
+            );
+          } else {
+            const { product, option } = line;
+
+            const qty = cart.filter(
+              (x) => x.id === product.id && x.option === option.key,
+            ).length;
+
+            if (qty > option.stock) valid = false;
+
+            total += option.price;
+
+            info.append(
+              node("strong", "", product.title),
+              node("div", "muted", option.label + " • " + money(option.price)),
+            );
+
+            if (qty > option.stock) {
+              info.append(
+                node(
+                  "div",
+                  "muted",
+                  tr("Insufficient stock", "الكمية غير متوفرة"),
+                ),
+              );
+            }
+          }
+
+          const remove = node("button", "danger", "✕");
+
+          remove.onclick = () => {
+            cart.splice(index, 1);
+            save("toxin2_cart", cart);
+            renderCart();
+          };
+
+          row.append(info, remove);
+          $("cartItems").append(row);
+        });
+
+        $("total").textContent = money(total);
+        $("checkout").disabled = !valid;
+
+        return valid;
+      }
+
+      function checkout() {
+        if (!renderCart()) return;
+
+        const lines = cartLines();
+
+        const total = lines.reduce((sum, line) => sum + line.option.price, 0);
+
+        const message = [
+          tr("Hello TOXIN STORE 👋", "مرحباً TOXIN STORE 👋"),
+
+          tr("I would like to order:", "أريد طلب المنتجات التالية:"),
+
+          "",
+
+          ...lines.map(
+            ({ product, option }, i) =>
+              `${i + 1}. ${product.title} — ${option.label} — ${money(option.price)}`,
+          ),
+
+          "",
+
+          tr("Payment method: ", "طريقة الدفع: ") + $("payment").value,
+
+          tr("Estimated total: ", "الإجمالي المتوقع: ") + money(total),
+
+          "",
+
+          tr(
+            "Please confirm availability and the final price before payment.",
+            "يرجى تأكيد التوفر والسعر النهائي قبل الدفع.",
+          ),
+        ].join("\n");
+
+        const url = new URL("https://wa.me/" + WHATSAPP);
+
+        url.searchParams.set("text", message);
+
+        window.open(url.toString(), "_blank", "noopener,noreferrer");
+      }
+
+      function route() {
+        const show = location.hash === "#admin";
+
+        $("store").hidden = show;
+        $("admin").hidden = !show;
+        $("loginPanel").hidden = admin;
+        $("dashboard").hidden = !admin;
+
+        if (show && admin) renderInventory();
+
+        window.scrollTo(0, 0);
+      }
+
+      function clearEditor() {
+        editing = null;
+
+        $("productForm").reset();
+        $("preview").hidden = true;
+        $("preview").removeAttribute("src");
+        $("editorTitle").textContent = "Add Product";
+      }
+
+      function previewImage() {
+        const value = $("image").value.trim();
+
+        $("preview").hidden = true;
+
+        if (validImage(value)) {
+          $("preview").referrerPolicy = "no-referrer";
+          $("preview").onload = () => ($("preview").hidden = false);
+          $("preview").onerror = () => ($("preview").hidden = true);
+          $("preview").src = value;
+        }
+      }
+
+      function editProduct(product) {
+        if (!admin) return;
+
+        editing = product.id;
+
+        const fields = [
+          "title",
+          "image",
+          "category",
+          "platform",
+          "p",
+          "s",
+          "y",
+          "ps",
+          "ss",
+          "ys",
+        ];
+
+        for (const key of fields) {
+          $(key).value = product[key] ?? "";
+        }
+
+        $("editorTitle").textContent = "Edit Product";
+
+        previewImage();
+
+        $("editorTitle").scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+
+      function renderInventory() {
+        if (!admin) return;
+
+        $("inventory").replaceChildren();
+
+        if (!products.length) {
+          $("inventory").textContent = "No products yet.";
+        }
+
+        for (const product of products) {
+          const row = node("div", "row item");
+
+          const info = node("div");
+
+          info.append(
+            node("strong", "", product.title),
+            node(
+              "div",
+              "muted",
+              `${product.platform} • ${product.p} / ${product.s} EGP`,
+            ),
+            node("div", "muted", `Stock: ${product.ps} / ${product.ss}`),
+          );
+
+          const actions = node("div", "actions");
+
+          const edit = node("button", "ghost", "Edit");
+          const remove = node("button", "danger", "Delete");
+
+          edit.onclick = () => editProduct(product);
+
+          remove.onclick = async () => {
+            if (!admin) return;
+
+            if (!confirm("Delete " + product.title + "?")) return;
+
+            try {
+              await deleteDoc(doc(productsRef, product.id));
+
+              if (editing === product.id) clearEditor();
+
+              toast("Product deleted");
+            } catch {
+              $("adminMessage").textContent =
+                "Delete failed. Check your permissions.";
+            }
+          };
+
+          actions.append(edit, remove);
+          row.append(info, actions);
+
+          $("inventory").append(row);
+        }
+      }
+
+      $("productForm").onsubmit = async (e) => {
+        e.preventDefault();
+
+        if (!admin || !auth.currentUser) return;
+
+        const product = {
+          title: $("title").value.trim(),
+          image: $("image").value.trim(),
+          category: $("category").value,
+          platform: $("platform").value,
+
+          p: Number($("p").value),
+          s: Number($("s").value),
+          y: Number($("y").value),
+
+          ps: Number($("ps").value),
+          ss: Number($("ss").value),
+          ys: Number($("ys").value),
+        };
 
-     <label>Primary / 1 Month price
-      <input id="p" type="number" min="1"
-      max="1000000" required>
-     </label>
+        if (!product.title) {
+          return ($("adminMessage").textContent = "Enter a product title.");
+        }
 
-     <label>Secondary / 3 Months price
-      <input id="s" type="number" min="1"
-      max="1000000" required>
-     </label>
+        if (product.image && !validImage(product.image)) {
+          return ($("adminMessage").textContent = "Use an HTTPS image URL.");
+        }
 
-     <label>1 Year price (optional)
-      <input id="y" type="number" min="0"
-      max="1000000" value="0">
-     </label>
+        if (product.category === "game") {
+          product.y = 0;
+          product.ys = 0;
+        }
 
-     <label>Primary / 1 Month stock
-      <input id="ps" type="number" min="0"
-      max="100000" value="10" required>
-     </label>
+        $("saveProduct").disabled = true;
+        $("adminMessage").textContent = "Saving…";
 
-     <label>Secondary / 3 Months stock
-      <input id="ss" type="number" min="0"
-      max="100000" value="10" required>
-     </label>
+        try {
+          if (editing) {
+            await setDoc(doc(productsRef, editing), product);
+          } else {
+            await addDoc(productsRef, product);
+          }
 
-     <label>1 Year stock
-      <input id="ys" type="number" min="0"
-      max="100000" value="0">
-     </label>
+          clearEditor();
 
-    </div>
+          $("adminMessage").textContent = "Product saved.";
+        } catch {
+          $("adminMessage").textContent =
+            "Save failed. Check your connection and Firebase permissions.";
+        } finally {
+          $("saveProduct").disabled = false;
+        }
+      };
 
-    <img id="preview" hidden alt="Cover preview"
-    style="width:130px;margin-top:15px;border-radius:12px">
+      $("loginForm").onsubmit = async (e) => {
+        e.preventDefault();
 
-    <div class="actions" style="margin-top:20px">
-     <button id="saveProduct">Save Product</button>
+        $("loginError").textContent = "Signing in…";
 
-     <button type="button" class="ghost"
-     id="cancelEdit">Clear</button>
-    </div>
+        try {
+          await setPersistence(auth, browserSessionPersistence);
 
-   </form>
+          await signInWithEmailAndPassword(
+            auth,
+            $("email").value.trim(),
+            $("password").value,
+          );
+        } catch {
+          $("loginError").textContent = "Sign-in failed. Check your account.";
+        } finally {
+          $("password").value = "";
+        }
+      };
 
-   <p id="adminMessage" role="status"></p>
+      let authCheck = 0;
 
-  </div>
+      onAuthStateChanged(auth, async (user) => {
+        const check = ++authCheck;
 
-  <div class="panel">
-   <h3>Inventory</h3>
-   <div id="inventory"></div>
-  </div>
+        admin = false;
+        route();
 
- </section>
+        if (!user) return;
 
-</main>
+        try {
+          const permission = await getDoc(doc(db, "storeAdminsV2", user.uid));
+
+          if (check !== authCheck) return;
+
+          admin = permission.exists() && permission.data().active === true;
+
+          if (!admin) {
+            $("loginError").textContent = "This account is not authorized.";
+
+            await signOut(auth);
+
+            return;
+          }
+
+          $("loginError").textContent = "";
+
+          route();
+        } catch {
+          if (check !== authCheck) return;
+
+          $("loginError").textContent =
+            "Administrator access could not be verified.";
+
+          await signOut(auth).catch(() => {});
+        }
+      });
+
+      $("logout").onclick = async () => {
+        admin = false;
+
+        clearEditor();
+
+        $("inventory").replaceChildren();
+
+        route();
+
+        try {
+          await signOut(auth);
+        } catch {
+          toast("Sign-out failed. Close this browser session.");
+        }
+      };
+
+      $("language").onclick = () => {
+        arabic = !arabic;
+
+        save("toxin2_lang", arabic ? "ar" : "en");
+
+        language();
+      };
+
+      $("search").oninput = render;
+      $("sort").onchange = render;
+
+      $("shop").onclick = () => {
+        $("catalog").scrollIntoView({ behavior: "smooth" });
+      };
+
+      $("contact").onclick = () => {
+        window.open(
+          "https://wa.me/" + WHATSAPP,
+          "_blank",
+          "noopener,noreferrer",
+        );
+      };
+
+      $("cartButton").onclick = () => {
+        renderCart();
+        $("cartDialog").showModal();
+      };
+
+      $("closeCart").onclick = () => $("cartDialog").close();
+
+      $("checkout").onclick = checkout;
+      $("image").onchange = previewImage;
+      $("cancelEdit").onclick = clearEditor;
+
+      window.addEventListener("hashchange", route);
+
+      language();
+      route();
+
+      $("status").textContent = tr("Loading products…", "جاري تحميل المنتجات…");
+
+      onSnapshot(
+        productsRef,
+        { includeMetadataChanges: true },
+        (snapshot) => {
+          connected = !snapshot.metadata.fromCache;
+
+          products = snapshot.docs
+            .map((d) => ({
+              ...d.data(),
+              id: d.id,
+            }))
+            .filter(
+              (p) =>
+                typeof p.title === "string" &&
+                typeof p.platform === "string" &&
+                ["game", "subs"].includes(p.category) &&
+                Number.isInteger(p.p) &&
+                Number.isInteger(p.s),
+            )
+            .sort((a, b) => a.title.localeCompare(b.title));
 
-<dialog id="cartDialog">
+          $("status").textContent = connected
+            ? ""
+            : tr("Connecting to store…", "جاري الاتصال بالمتجر…");
 
- <div class="row">
-  <h2 id="cartTitle"></h2>
-  <button class="ghost" id="closeCart">✕</button>
- </div>
+          render();
+          renderCart();
 
- <div id="cartItems"></div>
+          if (admin) renderInventory();
+        },
+        () => {
+          connected = false;
+          products = [];
 
- <div class="row" style="margin-top:20px">
-  <strong id="totalLabel"></strong>
-  <strong id="total" class="green"></strong>
- </div>
+          $("status").textContent = tr(
+            "Store unavailable. Please try again later.",
+            "المتجر غير متاح حالياً. حاول لاحقاً.",
+          );
 
- <p id="orderNotice" class="muted"></p>
+          render();
+          renderCart();
+        },
+      );
 
- <select id="payment" class="wide">
-  <option>InstaPay</option>
-  <option>Vodafone Cash</option>
-  <option>Telda</option>
- </select>
+      (function snow() {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
 
- <button id="checkout" class="wide"></button>
+        const canvas = $("snow");
+        const ctx = canvas.getContext("2d");
 
-</dialog>
+        let flakes = [];
 
-<div id="toast" role="status" hidden></div>
+        function resize() {
+          canvas.width = innerWidth;
+          canvas.height = innerHeight;
 
-<footer>
+          flakes = Array.from(
+            {
+              length: Math.min(65, Math.floor(innerWidth / 18)),
+            },
+            () => ({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              radius: Math.random() * 1.8 + 0.5,
+              speed: Math.random() * 0.65 + 0.25,
+              phase: Math.random() * 6.28,
+            }),
+          );
+        }
 
- <strong>TO<span class="green">X</span>IN STORE</strong>
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "rgba(235,255,235,.55)";
 
- <p class="muted">
-  © 2026 TOXIN STORE. All Rights Reserved.
- </p>
-
- <small class="muted">Created by LSB</small>
-
-</footer>
-
-<script type="module">
-
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged,
- setPersistence,
- browserSessionPersistence
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- onSnapshot,
- addDoc,
- setDoc,
- deleteDoc,
- doc,
- getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey:"AIzaSyDshs2rp044mMCaqLg9GSI57VIaHkgxisc",
- authDomain:"toxin-cfac3.firebaseapp.com",
- projectId:"toxin-cfac3",
- storageBucket:"toxin-cfac3.firebasestorage.app",
- messagingSenderId:"832270873937",
- appId:"1:832270873937:web:21bba98a82cf3f11b14f70"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const productsRef = collection(db,"storeProductsV2");
-
-const WHATSAPP = "201552587027";
-
-const $ = id => document.getElementById(id);
-
-let products = [];
-let editing = null;
-let admin = false;
-let filter = "all";
-let connected = false;
-let toastTimer;
-
-function read(key,fallback){
- try{
-  return JSON.parse(localStorage.getItem(key)) ?? fallback;
- }catch{
-  return fallback;
- }
-}
-
-function save(key,value){
- try{
-  localStorage.setItem(key,JSON.stringify(value));
- }catch{}
-}
-
-let arabic = read("toxin2_lang","en") === "ar";
-
-let storedCart = read("toxin2_cart",[]);
-
-let cart = Array.isArray(storedCart)
- ? storedCart.filter(x =>
-   x && typeof x.id === "string" &&
-   ["p","s","y"].includes(x.option)
- ).slice(0,20)
- : [];
-
-let savedFavorites = read("toxin2_favorites",[]);
-
-let favorites = new Set(
- Array.isArray(savedFavorites) ? savedFavorites : []
-);
-
-const tr = (en,ar) => arabic ? ar : en;
-
-function money(value){
- return Number(value).toLocaleString(
-  arabic ? "ar-EG" : "en-EG"
- ) + tr(" EGP"," ج.م");
-}
-
-function node(tag,cls,text){
- const e = document.createElement(tag);
- if(cls) e.className = cls;
- if(text !== undefined) e.textContent = text;
- return e;
-}
-
-function toast(message){
- clearTimeout(toastTimer);
- $("toast").textContent = message;
- $("toast").hidden = false;
- toastTimer = setTimeout(()=>{
-  $("toast").hidden = true;
- },2200);
-}
-
-function validImage(value){
- if(!value) return false;
-
- try{
-  const url = new URL(value);
-  return url.protocol === "https:" &&
-   !url.username && !url.password;
- }catch{
-  return false;
- }
-}
-
-function getProduct(id){
- return products.find(p=>p.id === id);
-}
-
-function options(product){
- const labels = product.category === "subs"
- ? {
-   p:tr("1 Month","شهر"),
-   s:tr("3 Months","٣ شهور"),
-   y:tr("1 Year","سنة")
-  }
- : {
-   p:tr("Primary","برايمري"),
-   s:tr("Secondary","سكندري")
-  };
-
- return Object.entries(labels)
- .filter(([key])=>product[key]>0)
- .map(([key,label])=>({
-  key,
-  label,
-  price:product[key],
-  stock:product[key+"s"] || 0
- }));
-}
-
-function language(){
-
- document.documentElement.lang = arabic ? "ar" : "en";
- document.documentElement.dir = arabic ? "rtl" : "ltr";
-
- const texts = {
-  language:tr("العربية","English"),
-  hero1:tr("PLAY MORE.","العب أكتر."),
-  hero2:tr("PAY LESS.","وادفع أقل."),
-  description:tr(
-   "Discover PlayStation games and subscriptions. Choose your next adventure with TOXIN STORE.",
-   "اكتشف ألعاب واشتراكات البلايستيشن. اختار لعبتك وابدأ مغامرتك مع توكسين ستور."
-  ),
-  shop:tr("SHOP NOW →","تسوق الآن ←"),
-  benefit1:tr("⚡ Digital Delivery","⚡ توصيل رقمي"),
-  benefit2:tr("◈ Local Payments","◈ دفع محلي"),
-  benefit3:tr("🎧 Order Support","🎧 دعم الطلبات"),
-  catalogTitle:tr("Explore Games","تصفح الألعاب"),
-  featured:tr("Featured","المميزة"),
-  low:tr("Lowest Price","الأقل سعراً"),
-  high:tr("Highest Price","الأعلى سعراً"),
-  cartTitle:tr("Your Cart","سلتك"),
-  totalLabel:tr("Estimated Total","الإجمالي المتوقع"),
-  checkout:tr("Order on WhatsApp","اطلب عبر واتساب"),
-  orderNotice:tr(
-   "Confirm the final price, stock and payment details with the store before transferring money.",
-   "تأكد من السعر النهائي والتوفر وبيانات الدفع مع المتجر قبل تحويل أي مبلغ."
-  )
- };
-
- for(const [id,text] of Object.entries(texts)){
-  $(id).textContent = text;
- }
-
- $("search").placeholder = tr(
-  "Search games…","ابحث عن لعبة…"
- );
-
- $("search").setAttribute("aria-label",
-  $("search").placeholder
- );
-
- $("sort").setAttribute("aria-label",tr("Sort","ترتيب"));
-
- renderTabs();
- render();
- renderCart();
-}
-
-function renderTabs(){
-
- $("tabs").replaceChildren();
-
- const list = [
-  ["all",tr("All","الكل")],
-  ["PS5","PS5"],
-  ["PS4","PS4"],
-  ["subs","PS Plus"],
-  ["favorites",tr("♡ Wishlist","♡ المفضلة")]
- ];
-
- for(const [key,label] of list){
-
-  const b = node(
-   "button",
-   filter===key ? "" : "ghost",
-   label
-  );
-
-  b.onclick = ()=>{
-   filter=key;
-   renderTabs();
-   render();
-  };
-
-  $("tabs").append(b);
- }
-}
-
-function render(){
-
- const grid = $("grid");
- grid.replaceChildren();
-
- const q = $("search").value.trim().toLowerCase();
-
- let list = products.filter(p=>{
-
-  const matches =
-   filter==="all" ||
-   (filter==="favorites" && favorites.has(p.id)) ||
-   (filter==="subs" && p.category==="subs") ||
-   (["PS4","PS5"].includes(filter) &&
-    p.category==="game" &&
-    p.platform.includes(filter));
-
-  return matches &&
-   p.title.toLowerCase().includes(q);
- });
-
- const sort = $("sort").value;
-
- if(sort!=="default"){
-
-  const min = p=>Math.min(
-   ...options(p).map(o=>o.price)
-  );
-
-  list.sort((a,b)=>
-   sort==="low" ? min(a)-min(b) : min(b)-min(a)
-  );
- }
-
- if(!list.length && connected){
-  grid.append(node("p","muted",
-   tr("No products found.","لا توجد منتجات.")
-  ));
- }
-
- for(const p of list){
-
-  const card=node("article","card");
-  const cover=node("div","cover");
-
-  cover.append(node("span","placeholder","☣"));
-
-  if(validImage(p.image)){
-
-   const image=node("img");
-
-   image.src=p.image;
-   image.alt=p.title;
-   image.loading="lazy";
-   image.referrerPolicy="no-referrer";
-   image.onerror=()=>image.remove();
-
-   cover.append(image);
-  }
-
-  const heart=node(
-   "button",
-   "heart"+(favorites.has(p.id)?" saved":""),
-   favorites.has(p.id)?"♥":"♡"
-  );
-
-  heart.setAttribute("aria-label",
-   tr("Wishlist: ","المفضلة: ")+p.title
-  );
-
-  heart.onclick=()=>{
-
-   if(favorites.has(p.id)){
-    favorites.delete(p.id);
-   }else{
-    favorites.add(p.id);
-   }
-
-   save("toxin2_favorites",[...favorites]);
-   render();
-  };
-
-  cover.append(
-   node("span","badge",p.platform),
-   heart
-  );
-
-  const details=node("div","details");
-  const title=node("h3","",p.title);
-
-  title.dir="auto";
-
-  const select=node("select");
-  select.setAttribute("aria-label",p.title);
-
-  const choices=options(p);
-
-  for(const o of choices){
-
-   const opt=node(
-    "option","",
-    o.label+(o.stock<1
-     ? tr(" — Sold out"," — نفد")
-     : "")
-   );
-
-   opt.value=o.key;
-   opt.disabled=o.stock<1;
-
-   select.append(opt);
-  }
-
-  const available=choices.find(o=>o.stock>0);
-
-  if(available) select.value=available.key;
-
-  const price=node("div","price");
-
-  const add=node(
-   "button","",
-   available
-   ? tr("+ Add to cart","+ أضف للسلة")
-   : tr("Sold out","نفدت الكمية")
-  );
-
-  add.disabled=!available || !connected;
-
-  const updatePrice=()=>{
-   price.textContent=available
-    ? money(p[select.value])
-    : tr("Unavailable","غير متاح");
-  };
-
-  select.onchange=updatePrice;
-
-  updatePrice();
-
-  add.onclick=()=>{
-
-   const option=select.value;
-
-   const qty=cart.filter(x=>
-    x.id===p.id && x.option===option
-   ).length;
-
-   if(qty>=p[option+"s"]){
-    return toast(tr(
-     "No more stock",
-     "لا توجد كمية إضافية"
-    ));
-   }
-
-   if(cart.length>=20){
-    return toast(tr(
-     "Cart limit reached",
-     "وصلت للحد الأقصى"
-    ));
-   }
-
-   cart.push({id:p.id,option});
-
-   save("toxin2_cart",cart);
-
-   renderCart();
-
-   toast(tr(
-    "✓ Added to cart",
-    "✓ تمت الإضافة للسلة"
-   ));
-  };
-
-  details.append(title,select,price,add);
-
-  card.append(cover,details);
-  grid.append(card);
- }
-}
-
-function cartLines(){
-
- return cart.map(item=>{
-
-  const product=getProduct(item.id);
-
-  if(!product) return null;
+          for (const f of flakes) {
+            f.y += f.speed;
+            f.phase += 0.008;
+            f.x += Math.sin(f.phase) * 0.25;
 
-  const option=options(product).find(
-   o=>o.key===item.option
-  );
+            if (f.y > canvas.height) {
+              f.y = -5;
+              f.x = Math.random() * canvas.width;
+            }
 
-  if(!option) return null;
-
-  return {product,option};
-
- });
-}
+            ctx.beginPath();
 
-function renderCart(){
-
- $("cartItems").replaceChildren();
- $("count").textContent=cart.length;
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
 
- let total=0;
- let valid=connected && cart.length>0;
+            ctx.fill();
+          }
 
- if(!cart.length){
-  $("cartItems").append(
-   node("p","muted",tr(
-    "Your cart is empty.",
-    "سلتك فارغة."
-   ))
-  );
- }
+          requestAnimationFrame(draw);
+        }
 
- cartLines().forEach((line,index)=>{
+        resize();
 
-  const row=node("div","row item");
-  const info=node("div");
+        window.addEventListener("resize", resize);
 
-  if(!line){
+        draw();
+      })();
+      /* =========================================
+   TOXIN STORE — ORIGINAL DASHBOARD LAYOUT
+   ========================================= */
 
-   valid=false;
+      const originalHero = document.querySelector(".hero");
 
-   info.append(node("span","muted",
-    tr("Product unavailable","المنتج غير متاح")
-   ));
+      const mainLogo = document.createElement("div");
 
-  }else{
+      mainLogo.className = "main-logo";
 
-   const {product,option}=line;
+      mainLogo.setAttribute("role", "img");
 
-   const qty=cart.filter(x=>
-    x.id===product.id &&
-    x.option===option.key
-   ).length;
+      mainLogo.setAttribute("aria-label", "TOXIN STORE logo");
 
-   if(qty>option.stock) valid=false;
+      originalHero.prepend(mainLogo);
 
-   total+=option.price;
+      /* Original store heading */
 
-   info.append(
-    node("strong","",product.title),
-    node("div","muted",
-     option.label+" • "+money(option.price)
-    )
-   );
+      function restoreStoreBrand() {
+        $("hero1").textContent = "TOXIN";
 
-   if(qty>option.stock){
-    info.append(node("div","muted",
-     tr("Insufficient stock","الكمية غير متوفرة")
-    ));
-   }
-  }
+        $("hero2").textContent = "STORE";
 
-  const remove=node("button","danger","✕");
+        $("hero1").parentElement.dir = "ltr";
 
-  remove.onclick=()=>{
-   cart.splice(index,1);
-   save("toxin2_cart",cart);
-   renderCart();
-  };
+        $("description").textContent = tr(
+          "Premium PS4 & PS5 games, delivered fast. Choose your game, select your account type and order through WhatsApp.",
+          "ألعاب PS4 و PS5 مميزة بتوصيل سريع. اختر لعبتك ونوع الحساب واطلب عبر واتساب.",
+        );
+      }
 
-  row.append(info,remove);
-  $("cartItems").append(row);
- });
+      restoreStoreBrand();
 
- $("total").textContent=money(total);
- $("checkout").disabled=!valid;
+      $("language").addEventListener("click", restoreStoreBrand);
 
- return valid;
-}
+      /* Admin login branding */
 
-function checkout(){
+      const adminLogo = document.createElement("div");
 
- if(!renderCart()) return;
+      adminLogo.className = "admin-logo";
 
- const lines=cartLines();
+      adminLogo.setAttribute("role", "img");
 
- const total=lines.reduce(
-  (sum,line)=>sum+line.option.price,0
- );
+      adminLogo.setAttribute("aria-label", "TOXIN STORE administrator");
 
- const message=[
+      $("loginPanel").prepend(adminLogo);
 
-  tr(
-   "Hello TOXIN STORE 👋",
-   "مرحباً TOXIN STORE 👋"
-  ),
+      $("loginPanel").querySelector("h2").textContent = "Admin Access";
 
-  tr(
-   "I would like to order:",
-   "أريد طلب المنتجات التالية:"
-  ),
+      /* Original search shortcut */
 
-  "",
+      $("search").addEventListener("input", () => {
+        if ($("search").value.trim() === "//tox-root") {
+          $("search").value = "";
 
-  ...lines.map(({product,option},i)=>
-   `${i+1}. ${product.title} — ${option.label} — ${money(option.price)}`
-  ),
+          location.hash = "#admin";
 
-  "",
+          render();
+        }
+      });
 
-  tr("Payment method: ","طريقة الدفع: ")+
-  $("payment").value,
+      /* Dashboard layout */
 
-  tr("Estimated total: ","الإجمالي المتوقع: ")+
-  money(total),
+      const dashboard = $("dashboard");
 
-  "",
+      const dashboardHeading = dashboard.querySelector("h2");
 
-  tr(
-   "Please confirm availability and the final price before payment.",
-   "يرجى تأكيد التوفر والسعر النهائي قبل الدفع."
-  )
+      dashboardHeading.textContent = "Admin Dashboard";
 
- ].join("\n");
+      $("logout").textContent = "Lock";
 
- const url=new URL("https://wa.me/"+WHATSAPP);
+      const statusBadge = node("span", "admin-status", "");
 
- url.searchParams.set("text",message);
+      dashboardHeading.append(" ", statusBadge);
 
- window.open(url.toString(),"_blank","noopener,noreferrer");
-}
+      function updateAdminStatus() {
+        statusBadge.textContent = connected ? "☁ Online" : "● Connecting";
+      }
 
-function route(){
+      updateAdminStatus();
 
- const show=location.hash==="#admin";
+      const statusObserver = new MutationObserver(updateAdminStatus);
 
- $("store").hidden=show;
- $("admin").hidden=!show;
- $("loginPanel").hidden=admin;
- $("dashboard").hidden=!admin;
+      statusObserver.observe($("status"), {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
 
- if(show && admin) renderInventory();
+      const productPanel = $("productForm").closest(".panel");
 
- window.scrollTo(0,0);
-}
+      const inventoryPanel = $("inventory").closest(".panel");
 
-function clearEditor(){
+      const adminTabs = node("div", "admin-tabs");
 
- editing=null;
+      dashboard.insertBefore(adminTabs, productPanel);
 
- $("productForm").reset();
- $("preview").hidden=true;
- $("preview").removeAttribute("src");
- $("editorTitle").textContent="Add Product";
-}
+      const inventoryTab = node("button", "active", "Inventory");
 
-function previewImage(){
+      const addGameTab = node("button", "", "Add Game");
 
- const value=$("image").value.trim();
+      adminTabs.append(inventoryTab, addGameTab);
 
- $("preview").hidden=true;
+      function showDashboardTab(tab) {
+        const inventory = tab === "inventory";
 
- if(validImage(value)){
-  $("preview").referrerPolicy="no-referrer";
-  $("preview").onload=()=>$("preview").hidden=false;
-  $("preview").onerror=()=>$("preview").hidden=true;
-  $("preview").src=value;
- }
-}
+        inventoryPanel.hidden = !inventory;
 
-function editProduct(product){
+        productPanel.hidden = inventory;
 
- if(!admin) return;
+        inventoryTab.classList.toggle("active", inventory);
 
- editing=product.id;
+        addGameTab.classList.toggle("active", !inventory);
 
- const fields=[
-  "title","image","category","platform",
-  "p","s","y","ps","ss","ys"
- ];
+        if (inventory) {
+          addGameTab.textContent = "Add Game";
 
- for(const key of fields){
-  $(key).value=product[key]??"";
- }
+          renderInventory();
+        } else {
+          addGameTab.textContent = editing ? "Edit Game" : "Add Game";
+        }
+      }
 
- $("editorTitle").textContent="Edit Product";
+      inventoryTab.onclick = () => {
+        if (!admin) return;
 
- previewImage();
+        clearEditor();
 
- $("editorTitle").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-}
+        showDashboardTab("inventory");
+      };
 
-function renderInventory(){
+      addGameTab.onclick = () => {
+        if (!admin) return;
 
- if(!admin) return;
+        if (!editing) clearEditor();
 
- $("inventory").replaceChildren();
+        showDashboardTab("add");
+      };
 
- if(!products.length){
-  $("inventory").textContent="No products yet.";
- }
+      /* Open the editor before editing a game */
 
- for(const product of products){
+      $("inventory").addEventListener(
+        "click",
+        (event) => {
+          const button = event.target.closest("button");
 
-  const row=node("div","row item");
+          if (!admin || !button) return;
 
-  const info=node("div");
+          if (button.textContent === "Edit") {
+            showDashboardTab("add");
 
-  info.append(
-   node("strong","",product.title),
-   node("div","muted",
-    `${product.platform} • ${product.p} / ${product.s} EGP`
-   ),
-   node("div","muted",
-    `Stock: ${product.ps} / ${product.ss}`
-   )
-  );
+            addGameTab.textContent = "Edit Game";
+          }
+        },
+        true,
+      );
 
-  const actions=node("div","actions");
+      $("cancelEdit").addEventListener("click", () => {
+        showDashboardTab("inventory");
+      });
 
-  const edit=node("button","ghost","Edit");
-  const remove=node("button","danger","Delete");
+      $("logout").addEventListener("click", () => {
+        showDashboardTab("inventory");
+      });
 
-  edit.onclick=()=>editProduct(product);
+      const saveObserver = new MutationObserver(() => {
+        if ($("adminMessage").textContent === "Product saved.") {
+          showDashboardTab("inventory");
+        }
+      });
 
-  remove.onclick=async()=>{
+      saveObserver.observe($("adminMessage"), {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
 
-   if(!admin) return;
+      showDashboardTab("inventory");
 
-   if(!confirm("Delete "+product.title+"?")) return;
+      /* Create browser favicon from original artwork */
 
-   try{
+      const faviconImage = new Image();
 
-    await deleteDoc(doc(productsRef,product.id));
+      faviconImage.onload = () => {
+        const canvas = document.createElement("canvas");
 
-    if(editing===product.id) clearEditor();
+        canvas.width = 128;
 
-    toast("Product deleted");
+        canvas.height = 128;
 
-   }catch{
+        const context = canvas.getContext("2d");
 
-    $("adminMessage").textContent=
-     "Delete failed. Check your permissions.";
-   }
-  };
+        const size = Math.min(faviconImage.width, faviconImage.height) * 0.54;
 
-  actions.append(edit,remove);
-  row.append(info,actions);
+        const x = (faviconImage.width - size) / 2;
 
-  $("inventory").append(row);
- }
-}
+        const y = (faviconImage.height - size) / 2;
 
-$("productForm").onsubmit=async e=>{
+        context.beginPath();
 
- e.preventDefault();
+        context.arc(64, 64, 64, 0, Math.PI * 2);
 
- if(!admin || !auth.currentUser) return;
+        context.clip();
 
- const product={
+        context.drawImage(faviconImage, x, y, size, size, 0, 0, 128, 128);
 
-  title:$("title").value.trim(),
-  image:$("image").value.trim(),
-  category:$("category").value,
-  platform:$("platform").value,
+        const icon = document.createElement("link");
 
-  p:Number($("p").value),
-  s:Number($("s").value),
-  y:Number($("y").value),
+        icon.rel = "icon";
 
-  ps:Number($("ps").value),
-  ss:Number($("ss").value),
-  ys:Number($("ys").value)
+        icon.type = "image/png";
 
- };
+        icon.href = canvas.toDataURL("image/png");
 
- if(!product.title){
-  return $("adminMessage").textContent=
-   "Enter a product title.";
- }
+        document.head.append(icon);
+      };
 
- if(product.image && !validImage(product.image)){
-  return $("adminMessage").textContent=
-   "Use an HTTPS image URL.";
- }
-
- if(product.category==="game"){
-  product.y=0;
-  product.ys=0;
- }
-
- $("saveProduct").disabled=true;
- $("adminMessage").textContent="Saving…";
-
- try{
-
-  if(editing){
-
-   await setDoc(doc(productsRef,editing),product);
-
-  }else{
-
-   await addDoc(productsRef,product);
-  }
-
-  clearEditor();
-
-  $("adminMessage").textContent="Product saved.";
-
- }catch{
-
-  $("adminMessage").textContent=
-   "Save failed. Check your connection and Firebase permissions.";
-
- }finally{
-
-  $("saveProduct").disabled=false;
- }
-};
-
-$("loginForm").onsubmit=async e=>{
-
- e.preventDefault();
-
- $("loginError").textContent="Signing in…";
-
- try{
-
-  await setPersistence(auth,browserSessionPersistence);
-
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
-
- }catch{
-
-  $("loginError").textContent=
-   "Sign-in failed. Check your account.";
-
- }finally{
-
-  $("password").value="";
- }
-};
-
-let authCheck=0;
-
-onAuthStateChanged(auth,async user=>{
-
- const check=++authCheck;
-
- admin=false;
- route();
-
- if(!user) return;
-
- try{
-
-  const permission=await getDoc(
-   doc(db,"storeAdminsV2",user.uid)
-  );
-
-  if(check!==authCheck) return;
-
-  admin=permission.exists() &&
-   permission.data().active===true;
-
-  if(!admin){
-
-   $("loginError").textContent=
-    "This account is not authorized.";
-
-   await signOut(auth);
-
-   return;
-  }
-
-  $("loginError").textContent="";
-
-  route();
-
- }catch{
-
-  if(check!==authCheck) return;
-
-  $("loginError").textContent=
-   "Administrator access could not be verified.";
-
-  await signOut(auth).catch(()=>{});
- }
-});
-
-$("logout").onclick=async()=>{
-
- admin=false;
-
- clearEditor();
-
- $("inventory").replaceChildren();
-
- route();
-
- try{
-  await signOut(auth);
- }catch{
-  toast("Sign-out failed. Close this browser session.");
- }
-};
-
-$("language").onclick=()=>{
-
- arabic=!arabic;
-
- save("toxin2_lang",arabic?"ar":"en");
-
- language();
-};
-
-$("search").oninput=render;
-$("sort").onchange=render;
-
-$("shop").onclick=()=>{
- $("catalog").scrollIntoView({behavior:"smooth"});
-};
-
-$("contact").onclick=()=>{
- window.open(
-  "https://wa.me/"+WHATSAPP,
-  "_blank",
-  "noopener,noreferrer"
- );
-};
-
-$("cartButton").onclick=()=>{
- renderCart();
- $("cartDialog").showModal();
-};
-
-$("closeCart").onclick=()=>$("cartDialog").close();
-
-$("checkout").onclick=checkout;
-$("image").onchange=previewImage;
-$("cancelEdit").onclick=clearEditor;
-
-window.addEventListener("hashchange",route);
-
-language();
-route();
-
-$("status").textContent=tr(
- "Loading products…",
- "جاري تحميل المنتجات…"
-);
-
-onSnapshot(productsRef,
- {includeMetadataChanges:true},
- snapshot=>{
-
-  connected=!snapshot.metadata.fromCache;
-
-  products=snapshot.docs.map(d=>({
-   ...d.data(),
-   id:d.id
-  })).filter(p=>
-   typeof p.title==="string" &&
-   typeof p.platform==="string" &&
-   ["game","subs"].includes(p.category) &&
-   Number.isInteger(p.p) &&
-   Number.isInteger(p.s)
-  ).sort((a,b)=>a.title.localeCompare(b.title));
-
-  $("status").textContent=connected
-   ? ""
-   : tr(
-     "Connecting to store…",
-     "جاري الاتصال بالمتجر…"
-    );
-
-  render();
-  renderCart();
-
-  if(admin) renderInventory();
-
- },
- ()=>{
-
-  connected=false;
-  products=[];
-
-  $("status").textContent=tr(
-   "Store unavailable. Please try again later.",
-   "المتجر غير متاح حالياً. حاول لاحقاً."
-  );
-
-  render();
-  renderCart();
- }
-);
-
-(function snow(){
-
- if(matchMedia("(prefers-reduced-motion: reduce)").matches){
-  return;
- }
-
- const canvas=$("snow");
- const ctx=canvas.getContext("2d");
-
- let flakes=[];
-
- function resize(){
-
-  canvas.width=innerWidth;
-  canvas.height=innerHeight;
-
-  flakes=Array.from({
-   length:Math.min(65,Math.floor(innerWidth/18))
-  },()=>({
-   x:Math.random()*canvas.width,
-   y:Math.random()*canvas.height,
-   radius:Math.random()*1.8+.5,
-   speed:Math.random()*.65+.25,
-   phase:Math.random()*6.28
-  }));
- }
-
- function draw(){
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle="rgba(235,255,235,.55)";
-
-  for(const f of flakes){
-
-   f.y+=f.speed;
-   f.phase+=.008;
-   f.x+=Math.sin(f.phase)*.25;
-
-   if(f.y>canvas.height){
-    f.y=-5;
-    f.x=Math.random()*canvas.width;
-   }
-
-   ctx.beginPath();
-
-   ctx.arc(
-    f.x,f.y,f.radius,0,Math.PI*2
-   );
-
-   ctx.fill();
-  }
-
-  requestAnimationFrame(draw);
- }
-
- resize();
-
- window.addEventListener("resize",resize);
-
- draw();
-
-})();
-
-</script>
-
-</body>
+      faviconImage.src = "./toxin.jpg";
+    </script>
+  </body>
 </html>
