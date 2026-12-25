@@ -722,6 +722,131 @@
           padding: 10px 12px;
         }
       }
+      /* TOXIN STORE — PRICE OPTIONS */
+
+      .price-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .price-options.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .price-option {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        min-width: 0;
+        min-height: 95px;
+
+        border: 1px solid #304328;
+        background: #0a0f08;
+        border-radius: 13px;
+
+        padding: 12px 5px;
+        cursor: pointer;
+
+        color: #e9f5e1;
+        transition: 0.2s;
+      }
+
+      .price-option:hover {
+        border-color: #a6ff00;
+        box-shadow: 0 0 15px #a6ff001a;
+      }
+
+      .price-option.selected {
+        border-color: #a6ff00;
+        background: #a6ff0012;
+
+        box-shadow:
+          0 0 16px #a6ff0015,
+          inset 0 0 15px #a6ff0008;
+      }
+
+      .price-option.selected::after {
+        content: "✓";
+        position: absolute;
+        top: 5px;
+        inset-inline-end: 7px;
+
+        color: #a6ff00;
+        font-size: 12px;
+      }
+
+      .price-option.unavailable {
+        opacity: 0.45;
+        cursor: not-allowed;
+        background: #151515;
+        border-color: #333;
+      }
+
+      .option-name {
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .option-value {
+        font-size: 17px;
+        color: #a6ff00;
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .option-old {
+        font-size: 12px;
+        color: #91a18a;
+        text-decoration: line-through;
+      }
+
+      .option-discount {
+        background: #a6ff001c;
+        color: #a6ff00;
+        font-size: 11px;
+        padding: 3px 7px;
+        border-radius: 20px;
+        font-weight: 800;
+      }
+
+      .option-sold {
+        color: #ff6565;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 600px) {
+        .price-options {
+          gap: 5px;
+        }
+
+        .price-option {
+          padding: 10px 3px;
+          min-height: 86px;
+        }
+
+        .option-name {
+          font-size: 11px;
+        }
+
+        .option-value {
+          font-size: 13px;
+        }
+
+        .option-old {
+          font-size: 10px;
+        }
+
+        .price-options.three {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
 
@@ -1114,6 +1239,101 @@
             price: product[key],
             stock: product[key + "s"] || 0,
           }));
+      }
+
+      function createPriceOptions(choices, onSelect) {
+        const container = document.createElement("div");
+
+        container.className =
+          "price-options" + (choices.length === 3 ? " three" : "");
+
+        let selected = choices.find((choice) => choice.available === true);
+
+        const buttons = [];
+
+        function updateSelection() {
+          buttons.forEach(({ button, choice }) => {
+            const active = selected?.key === choice.key;
+
+            button.classList.toggle("selected", active);
+
+            button.setAttribute("aria-pressed", String(active));
+          });
+
+          onSelect(selected || null);
+        }
+
+        choices.forEach((choice) => {
+          const button = document.createElement("button");
+
+          button.type = "button";
+          button.className = "price-option";
+
+          button.disabled = !choice.available;
+
+          const name = document.createElement("span");
+
+          name.className = "option-name";
+          name.textContent = choice.label;
+
+          button.append(name);
+
+          if (choice.oldPrice > choice.price) {
+            const old = document.createElement("span");
+
+            old.className = "option-old";
+            old.textContent = money(choice.oldPrice);
+
+            button.append(old);
+          }
+
+          const value = document.createElement("strong");
+
+          value.className = "option-value";
+          value.textContent = money(choice.price);
+
+          button.append(value);
+
+          if (choice.oldPrice > choice.price) {
+            const percentage = Math.round(
+              ((choice.oldPrice - choice.price) / choice.oldPrice) * 100,
+            );
+
+            const discount = document.createElement("span");
+
+            discount.className = "option-discount";
+            discount.textContent = `-${percentage}%`;
+
+            button.append(discount);
+          }
+
+          if (!choice.available) {
+            button.classList.add("unavailable");
+
+            const sold = document.createElement("span");
+
+            sold.className = "option-sold";
+
+            sold.textContent = tr("Sold Out", "نفدت الكمية");
+
+            button.append(sold);
+          }
+
+          button.onclick = () => {
+            if (!choice.available) return;
+
+            selected = choice;
+            updateSelection();
+          };
+
+          buttons.push({ button, choice });
+
+          container.append(button);
+        });
+
+        updateSelection();
+
+        return container;
       }
 
       function language() {
